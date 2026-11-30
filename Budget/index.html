@@ -745,7 +745,9 @@
       <div style="margin:0 0 8px;">
         <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="f-refund" style="width:auto;"> ↩️ เป็นเงินคืน (ได้เงินกลับจากรายการที่จ่ายไปก่อนหน้า)</label>
         <div id="f-refund-wrap" style="display:none;margin-top:6px;">
-          <select id="f-refund-of"></select>
+          <input type="text" id="f-refund-search" placeholder="🔍 ค้นหารายการเดิม เช่น ร้านยา อาหาร 1500 พ.ย." style="margin-bottom:4px;">
+          <select id="f-refund-of" size="6"></select>
+          <p class="muted" id="f-refund-count" style="margin:2px 0 0;font-size:12px;"></p>
           <p class="muted" style="margin:4px 0 0;font-size:12.5px;">ใส่จำนวนเงินที่ได้คืนเป็นตัวเลขบวก ระบบหักจากยอดเดือนที่ได้เงินคืน (ตามวันที่ด้านบน) ถ้าเลือกรายการเดิม ระบบเติมหมวด/วิธีจ่าย/คนให้เอง</p>
         </div>
       </div>
@@ -4766,11 +4768,23 @@ function refreshRefundOptions() {
   const sel = document.getElementById('f-refund-of');
   if (!sel) return;
   const prev = sel.value;
-  const cand = entries.filter(e => !e.refund && e.amount > 0 && getCat(e.category).kind === 'expense' && e.category !== 'saving' && e.category !== 'debt')
-    .sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 200);
+  const q = (document.getElementById('f-refund-search') || { value: '' }).value.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const all = entries.filter(e => !e.refund && e.amount > 0 && getCat(e.category).kind === 'expense' && e.category !== 'saving' && e.category !== 'debt')
+    .sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+  const matches = words.length ? all.filter(e => {
+    const hay = [e.date, fmtDateStr(e.date), getCat(e.category).label, e.note, memberLabel(e.member), paymentLabel(e.payment), walletLabel(e.account), String(e.amount), fmt(e.amount)].join(' ').toLowerCase();
+    return words.every(w => hay.includes(w));
+  }) : all;
+  let cand = matches.slice(0, 200);
+  const prevEntry = prev ? all.find(e => e.id === prev) : null;
+  if (prevEntry && !cand.some(e => e.id === prev)) cand = [prevEntry].concat(cand);
   sel.innerHTML = '<option value="">ไม่ระบุรายการเดิม (เงินคืนทั่วไป)</option>' + cand.map(e => `<option value="${e.id}">${e.date} · ${getCat(e.category).label}${e.note ? ' · ' + String(e.note).replace(/</g, '&lt;') : ''} · ${fmt(e.amount)}</option>`).join('');
   if (prev && cand.some(e => e.id === prev)) sel.value = prev;
+  const cnt = document.getElementById('f-refund-count');
+  if (cnt) cnt.textContent = words.length ? `พบ ${matches.length} รายการ${matches.length > 200 ? ' (แสดง 200 รายการแรก พิมพ์เพิ่มเพื่อกรอง)' : ''}` : `${all.length} รายการล่าสุด${all.length > 200 ? ' (แสดง 200 รายการแรก พิมพ์ค้นหาเพื่อหาย้อนหลัง)' : ''}`;
 }
+document.getElementById('f-refund-search').addEventListener('input', refreshRefundOptions);
 document.getElementById('f-refund').addEventListener('change', (e) => {
   document.getElementById('f-refund-wrap').style.display = e.target.checked ? '' : 'none';
   if (e.target.checked) refreshRefundOptions();
