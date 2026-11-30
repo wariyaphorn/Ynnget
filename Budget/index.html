@@ -2834,7 +2834,8 @@ function renderBulkLogForm() {
         </div>
       </div>
       <p class="muted" style="margin:0 0 4px;">หักจากช่องทางไหน</p>
-      <select class="bulk-payment" data-key="${g.id}">${paymentOptionsFor(g)}</select>
+      <select class="bulk-payment" data-key="${g.id}" style="margin-bottom:8px;">${paymentOptionsFor(g)}</select>
+      <input type="text" class="bulk-remark" data-key="${g.id}" placeholder="Remark (ไม่บังคับ)">
     </div>`).join('');
   div.innerHTML = `<h2>บันทึกยอดหลายเป้าหมายพร้อมกัน</h2>
     <div style="display:flex;gap:8px;margin-bottom:10px;">
@@ -2889,6 +2890,7 @@ function renderBulkLogForm() {
       if (!amount || amount <= 0) continue;
       const logDate = div.querySelector(`.bulk-date[data-key="${g.id}"]`).value || toISO(new Date());
       const payment = div.querySelector(`.bulk-payment[data-key="${g.id}"]`).value;
+      const remark = (div.querySelector(`.bulk-remark[data-key="${g.id}"]`).value || '').trim();
       const kind = g.kind === 'debt' ? 'debt' : 'saving';
       const isGoalTransfer = payment.startsWith('goal:');
       const isWalletSource = payment.startsWith('wallet:');
@@ -2902,7 +2904,7 @@ function renderBulkLogForm() {
         member: g.member || 'shared',
         payment: (isGoalTransfer || isWalletSource) ? 'cash' : payment,
         account: '', amount: amount,
-        note: (kind === 'debt' ? 'ผ่อนคืนตามแผนรายเดือน' : 'เก็บตามแผนรายเดือน') + (isGoalTransfer ? ' (โอนจาก ' + (sourceGoal?.name || '') + ')' : '') + (isWalletSource ? ' (หักจากกระเป๋า ' + (sourceWallet?.name || '') + ')' : '') + ' (บันทึกพร้อมกันหลายเป้าหมาย)'
+        note: (remark ? remark + ' · ' : '') + (kind === 'debt' ? 'ผ่อนคืนตามแผนรายเดือน' : 'เก็บตามแผนรายเดือน') + (isGoalTransfer ? ' (โอนจาก ' + (sourceGoal?.name || '') + ')' : '') + (isWalletSource ? ' (หักจากกระเป๋า ' + (sourceWallet?.name || '') + ')' : '') + ' (บันทึกพร้อมกันหลายเป้าหมาย)'
       });
       if (isGoalTransfer && sourceGoal) {
         goalTransfers.push({ id: genId(), date: logDate, fromGoalId: sourceGoal.id, toGoalId: g.id, amount, note: 'โอนไปยัง ' + g.name });
