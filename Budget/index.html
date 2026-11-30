@@ -4055,7 +4055,14 @@ function renderLedger() {
     const words = ledgerSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
     list = list.filter(e => {
       const goalName = e.goal ? (goals.find(g => g.id === e.goal)?.name || '') : '';
-      const haystack = [e.note, getCat(e.category).label, memberLabel(e.member), paymentLabel(e.payment), walletLabel(e.account), goalName, e.date].join(' ').toLowerCase();
+      let refundText = '';
+      if (e.refund) {
+        const o = e.refundOf ? entries.find(x => x.id === e.refundOf) : null;
+        refundText = 'เงินคืน คืนจาก ' + (o ? [o.note, getCat(o.category).label, o.date].join(' ') : '');
+      } else if (e.amount > 0 && entries.some(r => r.refund && r.refundOf === e.id)) {
+        refundText = 'คืนแล้ว';
+      }
+      const haystack = [e.note, getCat(e.category).label, memberLabel(e.member), paymentLabel(e.payment), walletLabel(e.account), goalName, e.date, refundText].join(' ').toLowerCase();
       return words.every(w => haystack.includes(w));
     });
   }
