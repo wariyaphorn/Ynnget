@@ -438,7 +438,7 @@
             <button type="button" class="btn" id="care-cal-next">›</button>
           </div>
         </div>
-        <p class="muted" style="margin:0 0 10px;">💧 น้ำเกลือ (มล.) · 💊 จำนวนยาที่ให้ · 🍽 กรัมอาหารรวม (หรือจำนวนชนิดถ้าไม่ได้ใส่กรัม) · 🚰 ป้อนน้ำ (มล.) · 💩 อึ · 🚽 ฉี่ — กดวันที่เพื่อดู/แก้ไขบันทึกของวันนั้น</p>
+        <p class="muted" style="margin:0 0 10px;">💉 น้ำเกลือ (มล.) · 💊 จำนวนยาที่ให้ · 🍽 กรัมอาหารรวม (หรือจำนวนชนิดถ้าไม่ได้ใส่กรัม) · 🚰 ป้อนน้ำ (มล.) · 💩 อึ · 💦 ฉี่ — กดวันที่เพื่อดู/แก้ไขบันทึกของวันนั้น</p>
         <div id="care-calendar"></div>
       </div>
     </section>
@@ -455,7 +455,7 @@
     <div class="subpane" data-group="care" data-sub="sym">
     <section>
       <div class="card">
-        <h2 id="sym-form-title">🩺 บันทึกอาการ</h2>
+        <h2 id="sym-form-title">⚠️ บันทึกอาการ</h2>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px;">จดอาการผิดปกติ เช่น อาเจียน ถ่ายเหลว พร้อมเวลาและรูป เอาไว้ให้สัตวแพทย์ดู (บันทึกได้หลายครั้งต่อวัน)</p>
         <div class="form-grid g2">
           <div>
@@ -700,18 +700,18 @@
           <button type="button" class="btn ex-kind-btn" data-kind="water">🚰 ป้อนน้ำ</button>
           <button type="button" class="btn ex-kind-btn" data-kind="feed">🍽 ป้อนอาหาร</button>
           <button type="button" class="btn ex-kind-btn" data-kind="poop">💩 อึ</button>
-          <button type="button" class="btn ex-kind-btn" data-kind="pee">🚽 ฉี่</button>
+          <button type="button" class="btn ex-kind-btn" data-kind="pee">💦 ฉี่</button>
           <button type="button" class="btn ex-kind-btn" data-kind="toilet">🚪 เข้ากระบะ (ยังไม่รู้)</button>
         </div>
         <p class="muted" id="ex-multi-hint" style="margin:-4px 0 8px;font-size:12.5px;">เลือกได้หลายปุ่มพร้อมกัน เช่น ป้อนน้ำ + ป้อนอาหาร หรือ อึ + ฉี่ ระบบจะสร้างเป็นรายการแยกที่เวลาเดียวกัน</p>
         <div id="ex-resolve-wrap" style="display:none;margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--paper);">
-          <div style="font-size:13px;margin-bottom:6px;">🔎 เช็คผลที่เข้ากระบะ: เลือก 💩 อึ / 🚽 ฉี่ (เลือกทั้งสองได้) แล้วกดบันทึก หรือกด "ไม่พบอะไร"</div>
+          <div style="font-size:13px;margin-bottom:6px;">🔎 เช็คผลที่เข้ากระบะ: เลือก 💩 อึ / 💦 ฉี่ (เลือกทั้งสองได้) แล้วกดบันทึก หรือกด "ไม่พบอะไร"</div>
           <button type="button" class="btn" id="ex-resolve-none">ไม่พบอะไร</button>
         </div>
         <div id="ex-kind-row2" style="display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px;">
           <span class="muted" style="font-size:12.5px;align-self:center;">แมวไปเอง (ดูจากกล้อง):</span>
-          <button type="button" class="btn ex-kind-btn" data-kind="selffeed">🐾 กินข้าวเอง</button>
-          <button type="button" class="btn ex-kind-btn" data-kind="selfwater">💧 กินน้ำเอง</button>
+          <button type="button" class="btn ex-kind-btn" data-kind="selffeed">🍚 กินข้าวเอง</button>
+          <button type="button" class="btn ex-kind-btn" data-kind="selfwater">🥛 กินน้ำเอง</button>
           <button type="button" class="btn ex-kind-btn" data-kind="bowl">🥣 ระดับชาม (ทั้งห้อง)</button>
         </div>
         <div class="form-grid g2">
@@ -757,7 +757,7 @@
           <select id="ex-poop-form"></select>
         </div>
         <div id="ex-pee-wrap" style="display:none;margin-bottom:10px;">
-          <label class="field-label" for="ex-pee-form">🚽 ปริมาณฉี่</label>
+          <label class="field-label" for="ex-pee-form">💦 ปริมาณฉี่</label>
           <select id="ex-pee-form" style="margin-bottom:8px;"></select>
           <label class="field-label" for="ex-color">สี / ลักษณะอื่น (ไม่บังคับ)</label>
           <input type="text" id="ex-color" placeholder="เช่น เหลืองใส, เข้ม, มีเลือด">
@@ -782,7 +782,7 @@
     <section>
       <div class="card">
         <div class="row-between" style="margin-bottom:6px;">
-          <h2 id="care-log-form-title" style="margin:0;">+ 💧 น้ำเกลือ / 💊 ยา ประจำวัน</h2>
+          <h2 id="care-log-form-title" style="margin:0;">+ 💉 น้ำเกลือ / 💊 ยา ประจำวัน</h2>
           <button class="btn" id="care-card-toggle" type="button" style="font-size:12px;padding:4px 10px;">▼ เปิด</button>
         </div>
         <div id="care-card-body" style="display:none;margin-top:8px;">
@@ -794,7 +794,7 @@
           </div>
         </div>
         <div style="margin-bottom:12px;">
-          <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;"><input type="checkbox" id="care-fluid-given" style="width:auto;"> 💧 ให้น้ำเกลือ (ใต้ผิวหนัง)</label>
+          <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;"><input type="checkbox" id="care-fluid-given" style="width:auto;"> 💉 ให้น้ำเกลือ (ใต้ผิวหนัง)</label>
           <div id="care-fluid-amount-wrap" style="display:none;margin-top:6px;">
             <div id="care-fluid-doses" style="display:flex;flex-direction:column;gap:6px;"></div>
             <button type="button" class="btn" id="care-fluid-add" style="margin-top:6px;padding:3px 10px;font-size:12px;">+ เพิ่มครั้งที่ให้</button>
@@ -2910,7 +2910,7 @@ function resetSymptomForm() {
   document.getElementById('sym-detail').value = '';
   document.getElementById('sym-photo').value = '';
   document.getElementById('sym-photo-status').textContent = '';
-  document.getElementById('sym-form-title').textContent = '🩺 บันทึกอาการ';
+  document.getElementById('sym-form-title').textContent = '⚠️ บันทึกอาการ';
   document.getElementById('sym-save').textContent = '+ บันทึกอาการ';
   document.getElementById('sym-cancel-edit').style.display = 'none';
   updateSymSevButtons();
@@ -3153,7 +3153,7 @@ document.getElementById('datainfo-backup-text').addEventListener('click', () => 
 document.getElementById('datainfo-backup-all').addEventListener('click', () => petBackup(true));
 
 /* ---------------- ขับถ่าย / ป้อนน้ำ ---------------- */
-const EX_KINDS = { water: '🚰 ป้อนน้ำ', feed: '🍽 ป้อนอาหาร', poop: '💩 อึ', pee: '🚽 ฉี่', toilet: '🚪 เข้ากระบะ', selffeed: '🐾 กินข้าวเอง', selfwater: '💧 กินน้ำเอง', bowl: '🥣 ระดับชาม' };
+const EX_KINDS = { water: '🚰 ป้อนน้ำ', feed: '🍽 ป้อนอาหาร', poop: '💩 อึ', pee: '💦 ฉี่', toilet: '🚪 เข้ากระบะ', selffeed: '🍚 กินข้าวเอง', selfwater: '🥛 กินน้ำเอง', bowl: '🥣 ระดับชาม' };
 const EX_LEVELS = { none: 'ไม่กิน', little: 'น้อย', mid: 'ปานกลาง', good: 'กินดี' };
 const BOWL_LEVELS = { full: 'เต็ม', most: 'ค่อนข้างเต็ม', half: 'ครึ่ง', low: 'เหลือน้อย', empty: 'หมด' };
 const BOWL_WHEN = { out: 'ออกจากบ้าน', back: 'กลับถึงบ้าน' };
@@ -3327,7 +3327,7 @@ function symDayItems(list) {
     const hasDetail = !!(x.detail && x.detail.trim());
     return { k: x.time || '99:99', h: `<div style="border-left:4px solid #C0504D;background:var(--card);border-bottom:1px solid var(--border);padding:5px 8px;">
         <div class="row-between" style="gap:6px;">
-          <span style="font-size:13.5px;">${x.time ? '<strong>' + symEsc(x.time) + '</strong> ' : ''}🩺 ${symEsc(x.type)}${x.severity ? ' <span class="muted">[' + SYMPTOM_SEV[x.severity] + ']</span>' : ''}${(x.photos && x.photos.length) ? ` <button class="btn" data-symrow-photos="${x.id}" style="padding:0 7px;font-size:12px;">🖼 ${x.photos.length}</button>` : ''}</span>
+          <span style="font-size:13.5px;">${x.time ? '<strong>' + symEsc(x.time) + '</strong> ' : ''}⚠️ ${symEsc(x.type)}${x.severity ? ' <span class="muted">[' + SYMPTOM_SEV[x.severity] + ']</span>' : ''}${(x.photos && x.photos.length) ? ` <button class="btn" data-symrow-photos="${x.id}" style="padding:0 7px;font-size:12px;">🖼 ${x.photos.length}</button>` : ''}</span>
           <span style="white-space:nowrap;">
             ${hasDetail ? `<button class="del-btn" data-symrow-toggle="${x.id}" aria-label="${open ? 'ย่อ' : 'ขยาย'}รายละเอียด" aria-expanded="${open}" style="margin-right:2px;">${open ? '▴' : '▾'}</button>` : ''}<button class="del-btn" data-symrow-edit="${x.id}" aria-label="แก้ไข">✏️</button>
           </span>
@@ -3341,7 +3341,7 @@ function careDayItems(c, d) {
   const wrap = (k, inner) => ({ k: k || '99:99', h: `<div style="border-left:4px solid #9B7FC4;background:var(--card);border-bottom:1px solid var(--border);padding:5px 8px;"><div class="row-between" style="gap:6px;"><span style="font-size:13.5px;">${k ? '<strong>' + symEsc(k) + '</strong> ' : ''}${inner}</span><span style="white-space:nowrap;"><button class="del-btn" data-care-edit="${d}" aria-label="แก้ไข" title="เปิดการ์ดน้ำเกลือ/ยาของวันนี้" style="margin-right:2px;">✏️</button></span></div></div>` });
   if (c.fluidOn) {
     const doses = c.doses.length ? c.doses : [{}];
-    doses.forEach(x => items.push(wrap(x.time, '💧 น้ำเกลือ' + (x.amount != null ? ' <span class="muted">' + symEsc(x.amount) + ' มล.</span>' : ''))));
+    doses.forEach(x => items.push(wrap(x.time, '💉 น้ำเกลือ' + (x.amount != null ? ' <span class="muted">' + symEsc(x.amount) + ' มล.</span>' : ''))));
   }
   c.medItems.forEach(m => {
     const name = '💊 ' + symEsc(m.name) + (m.dosage ? ' <span class="muted">' + symEsc(m.dosage) + '</span>' : '');
@@ -3352,7 +3352,7 @@ function careDayItems(c, d) {
 }
 function careLogDayLines(c) {
   const out = [];
-  if (c.fluidOn) out.push('💧 น้ำเกลือ: ' + (c.doses.map(d => [d.amount != null ? d.amount + ' มล.' : '', d.time || ''].filter(Boolean).join(' @ ') || 'ให้แล้ว').join(' · ')) + (c.doses.length > 1 && c.total ? ' (รวม ' + c.total + ' มล.)' : ''));
+  if (c.fluidOn) out.push('💉 น้ำเกลือ: ' + (c.doses.map(d => [d.amount != null ? d.amount + ' มล.' : '', d.time || ''].filter(Boolean).join(' @ ') || 'ให้แล้ว').join(' · ')) + (c.doses.length > 1 && c.total ? ' (รวม ' + c.total + ' มล.)' : ''));
   if (c.medItems.length) out.push('💊 ยา: ' + c.medItems.map(m => m.name + (m.dosage ? ' ' + m.dosage : '') + (m.times.length ? ' (' + m.times.join(', ') + ')' : '')).join(' · '));
   return out;
 }
@@ -3390,7 +3390,7 @@ function renderExcretionSection() {
     const tp = rows.filter(r => r.kind === 'toilet' && r.pending).length;
     const sf = rows.filter(r => r.kind === 'selffeed'), sfg = sf.reduce((t, r) => t + (Number(r.amount) || 0), 0);
     const sw = rows.filter(r => r.kind === 'selfwater'), swml = sw.reduce((t, r) => t + (Number(r.amount) || 0), 0);
-    const sum = [tp ? `⏳ ${tp}` : '', sf.length ? `🐾 ${sf.length}${sfg ? ' · ' + sfg + ' g' : ''}` : '', sw.length ? `💧 ${sw.length}${swml ? ' · ' + swml + ' มล.' : ''}` : '', w.length ? `🚰 ${w.length}${ml ? ' · ' + ml + ' มล.' : ''}` : '', fd.length ? `🍽 ${fd.length}${fg ? ' · ' + fg + ' g' : ''}` : '', pn ? `💩 ${pn}` : '', un ? `🚽 ${un}` : '', careDays[d] && careDays[d].fluidOn ? `💧น้ำเกลือ${careDays[d].doses.length > 1 ? ' ' + careDays[d].doses.length + 'ครั้ง' : ''}${careDays[d].total ? ' ' + careDays[d].total + ' มล.' : ''}` : '', careDays[d] && careDays[d].medItems.length ? `💊 ${careDays[d].medItems.length}` : '', symDays[d] ? `🩺 ${symDays[d].length}` : ''].filter(Boolean).join('  ');
+    const sum = [tp ? `⏳ ${tp}` : '', sf.length ? `🍚 ${sf.length}${sfg ? ' · ' + sfg + ' g' : ''}` : '', sw.length ? `🥛 ${sw.length}${swml ? ' · ' + swml + ' มล.' : ''}` : '', w.length ? `🚰 ${w.length}${ml ? ' · ' + ml + ' มล.' : ''}` : '', fd.length ? `🍽 ${fd.length}${fg ? ' · ' + fg + ' g' : ''}` : '', pn ? `💩 ${pn}` : '', un ? `💦 ${un}` : '', careDays[d] && careDays[d].fluidOn ? `💉น้ำเกลือ${careDays[d].doses.length > 1 ? ' ' + careDays[d].doses.length + 'ครั้ง' : ''}${careDays[d].total ? ' ' + careDays[d].total + ' มล.' : ''}` : '', careDays[d] && careDays[d].medItems.length ? `💊 ${careDays[d].medItems.length}` : '', symDays[d] ? `⚠️ ${symDays[d].length}` : ''].filter(Boolean).join('  ');
     const isToday = d === todayIso;
     const open = exOpenDays.has(d);
     const wd = new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'short' });
@@ -3715,8 +3715,8 @@ function renderCareCalendar() {
     if (log) {
       if (log.fluid && log.fluid.given) {
         const fd = fluidDosesOf(log.fluid);
-        if (fd.length > 1) { const tot = fluidTotal(fd); marks.push(`💧${fd.length}ครั้ง${tot ? ' รวม' + tot : ''}`); }
-        else marks.push(`💧${fd[0].amount != null ? fd[0].amount : ''}${fd[0].time ? ' ' + fd[0].time : ''}`);
+        if (fd.length > 1) { const tot = fluidTotal(fd); marks.push(`💉${fd.length}ครั้ง${tot ? ' รวม' + tot : ''}`); }
+        else marks.push(`💉${fd[0].amount != null ? fd[0].amount : ''}${fd[0].time ? ' ' + fd[0].time : ''}`);
       }
       if (log.medIds && log.medIds.length) {
         marks.push(`💊${log.medIds.length}`);
@@ -3732,12 +3732,12 @@ function renderCareCalendar() {
       const fdr = exDay.filter(x => x.kind === 'feed'), fdg = fdr.reduce((t, x) => t + (Number(x.amount) || 0), 0);
       if (fdr.length) marks.push('🍽' + (fdg ? fdg + 'g' : fdr.length + 'ครั้ง'));
       const sfn = exDay.filter(x => x.kind === 'selffeed').length, swn = exDay.filter(x => x.kind === 'selfwater').length;
-      if (sfn) marks.push('🐾' + sfn);
-      if (swn) marks.push('💧' + swn);
+      if (sfn) marks.push('🍚' + sfn);
+      if (swn) marks.push('🥛' + swn);
       const tpn = exDay.filter(x => x.kind === 'toilet' && x.pending).length;
       if (tpn) marks.push('⏳' + tpn);
       if (pn) marks.push('💩' + pn);
-      if (un) marks.push('🚽' + un);
+      if (un) marks.push('💦' + un);
     }
     const inAdmit = admitRecords.some(a => a.catId === selectedCareCat && a.start && a.start <= dateStr && dateStr <= (a.end || todayCalISO));
     if (inAdmit) marks.unshift('🏥');
@@ -3746,7 +3746,7 @@ function renderCareCalendar() {
     html += `<div class="care-cal-cell${(log || inAdmit || exDay.length) ? ' has-log' : ''}" data-caldate="${dateStr}">
       <div class="daynum">${d}</div>
       ${marks.map(mk => `<div>${mk}</div>`).join('')}
-      ${syms.length ? `<div style="${symHigh ? 'color:var(--rust);font-weight:700;' : 'color:#B5651D;font-weight:600;'}">🩺${syms.length}</div>` : ''}
+      ${syms.length ? `<div style="${symHigh ? 'color:var(--rust);font-weight:700;' : 'color:#B5651D;font-weight:600;'}">⚠️${syms.length}</div>` : ''}
     </div>`;
   }
   html += '</div>';
@@ -4428,7 +4428,7 @@ function renderCombinedHistoryList() {
       if (u.vitals) {
         if (u.vitals.WEIGHT != null) vitalsParts.push(`⚖️ ${u.vitals.WEIGHT} kg`);
         if (u.vitals.TEMP != null) vitalsParts.push(`🌡️ ${u.vitals.TEMP}°C`);
-        if (u.vitals.BP != null) vitalsParts.push(`💉 ${u.vitals.BP} mmHg`);
+        if (u.vitals.BP != null) vitalsParts.push(`🩺 ${u.vitals.BP} mmHg`);
         if (u.vitals.HR != null) vitalsParts.push(`❤️ ${u.vitals.HR} bpm`);
       }
       const vitalsHtml = vitalsParts.length ? `<p class="muted" style="margin:4px 0 0;">${vitalsParts.join(' · ')}</p>` : '';
