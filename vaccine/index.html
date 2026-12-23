@@ -3118,6 +3118,25 @@ document.getElementById('pm-repeatable').addEventListener('change', togglePlanRe
 document.getElementById('pm-cancel').addEventListener('click', closePlanEditor);
 document.getElementById('plan-modal').addEventListener('click', (e) => { if (e.target.id === 'plan-modal') closePlanEditor(); });
 
+/* อ่านค่าที่กรอกค้างอยู่ในช่องของแต่ละเข็มกลับเข้า planModalDoses ก่อนวาดรายการใหม่ (กันค่าที่พิมพ์ไว้หาย) */
+function syncDosesFromRows() {
+  const rows = document.querySelectorAll('#pm-doses-list .dose-row');
+  if (rows.length !== planModalDoses.length) return;
+  rows.forEach((row, idx) => {
+    const d = planModalDoses[idx];
+    d.label = row.querySelector('.dr-label').value.trim();
+    d.ageLabel = row.querySelector('.dr-ageLabel').value.trim();
+    if (row.querySelector('.dr-type').value === 'interval') {
+      d.intervalFromDose = parseInt(row.querySelector('.dr-intervalFromDose').value, 10) || null;
+      d.intervalMonths = parseFloat(row.querySelector('.dr-intervalMonths').value) || null;
+      delete d.ageMonths;
+    } else {
+      const v = row.querySelector('.dr-ageMonths').value;
+      d.ageMonths = v !== '' ? parseFloat(v) : null;
+      delete d.intervalFromDose; delete d.intervalMonths;
+    }
+  });
+}
 function renderDoseRows() {
   const wrap = document.getElementById('pm-doses-list');
   wrap.innerHTML = '';
@@ -3151,6 +3170,7 @@ function renderDoseRows() {
       row.querySelector('.dr-interval-fields').style.display = nowInterval ? 'grid' : 'none';
     });
     row.querySelector('.dr-remove').addEventListener('click', () => {
+      syncDosesFromRows();
       planModalDoses.splice(idx, 1);
       renderDoseRows();
     });
@@ -3158,6 +3178,7 @@ function renderDoseRows() {
 }
 
 document.getElementById('pm-add-dose').addEventListener('click', () => {
+  syncDosesFromRows();
   planModalDoses.push({ doseNumber: planModalDoses.length + 1, label: 'เข็ม ' + (planModalDoses.length + 1), ageMonths: null, ageLabel: '' });
   renderDoseRows();
 });
