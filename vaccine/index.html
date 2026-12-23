@@ -292,9 +292,13 @@
             <input type="date" id="dt-date">
           </div>
           <div>
-            <label class="field-label" for="dt-note">รายละเอียด/หัตถการ</label>
-            <input type="text" id="dt-note" placeholder="เช่น ขูดหินปูน, อุดฟัน, ถอนฟัน (ไม่บังคับ)">
+            <label class="field-label" for="dt-time">เวลานัด</label>
+            <input type="text" id="dt-time" placeholder="เช่น 09:00 หรือช่วงบ่าย (ไม่บังคับ)">
           </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="dt-note">รายละเอียด/หัตถการ</label>
+          <input type="text" id="dt-note" placeholder="เช่น ขูดหินปูน, อุดฟัน, ถอนฟัน (ไม่บังคับ)">
         </div>
         <label id="dt-confirmed-wrap" style="display:none;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);margin:4px 0 12px;">
           <input type="checkbox" id="dt-confirmed" style="width:auto;"> นัดกับหมอไว้แล้วจริง (ถ้าไม่ติ๊ก = เป็นการกะวันคาดคะเนของเราเอง)
@@ -1479,7 +1483,7 @@ function renderDentistTab() {
     if (teethParts.length) detailParts.push(teethParts.join(' · '));
     if (r.cost != null) detailParts.push(fmt(r.cost));
     div.innerHTML = `<div class="row-between">
-        <span>${fmtDateWd(r.date)}${age ? ' <span class="muted">(อายุ ' + age + ')</span>' : ''} ${statusBadge}</span>
+        <span>${fmtDateWd(r.date)}${r.time ? ' เวลา ' + r.time + (/^\d{1,2}:\d{2}$/.test(r.time) ? ' น.' : '') : ''}${age ? ' <span class="muted">(อายุ ' + age + ')</span>' : ''} ${statusBadge}</span>
         <span>
           <button class="del-btn" data-edit="${r.id}" aria-label="แก้ไข" style="margin-right:4px;">✏️</button>
           <button class="del-btn" data-del="${r.id}" aria-label="ลบ">✕</button>
@@ -1502,6 +1506,7 @@ function startDentistEdit(id) {
   if (!r) return;
   editingDentistId = id;
   document.getElementById('dt-date').value = r.date || '';
+  document.getElementById('dt-time').value = r.time || '';
   document.getElementById('dt-note').value = r.note || '';
   document.getElementById('dt-milk').value = r.milk != null ? r.milk : '';
   document.getElementById('dt-permanent').value = r.permanent != null ? r.permanent : '';
@@ -1517,6 +1522,7 @@ function startDentistEdit(id) {
 function cancelDentistEdit() {
   editingDentistId = null;
   document.getElementById('dt-date').value = '';
+  document.getElementById('dt-time').value = '';
   document.getElementById('dt-note').value = '';
   document.getElementById('dt-milk').value = '';
   document.getElementById('dt-permanent').value = '';
@@ -2170,7 +2176,7 @@ function renderDueBanner() {
   dentistRecords.forEach(r => {
     if (r.date >= todayISO && r.date <= thresholdDate) {
       const child = findMember(r.member);
-      items.push({ kind: 'dentist', child: child || { slug: r.member }, date: r.date, note: r.note || '', confirmed: !!r.confirmed });
+      items.push({ kind: 'dentist', child: child || { slug: r.member }, date: r.date, note: r.note || '', time: r.time || '', confirmed: !!r.confirmed });
     }
   });
   items.sort((a, b) => a.date.localeCompare(b.date));
@@ -2189,7 +2195,8 @@ function renderDueBanner() {
     }
     if (it.kind === 'dentist') {
       const statusTxt = it.confirmed ? 'มีนัดแล้ว' : 'กะวันไว้เอง (ยังไม่ได้นัด)';
-      return `<strong>${childLabel(it.child)}</strong> — นัดหมอฟัน${it.note ? ' — ' + it.note : ''} — ${statusTxt}`;
+      const dtTime = it.time ? it.time + (/^\d{1,2}:\d{2}$/.test(it.time) ? ' น.' : '') : '';
+      return `<strong>${childLabel(it.child)}</strong> — นัดหมอฟัน${it.note ? ' — ' + it.note : ''}${dtTime ? ' — ' + dtTime : ''} — ${statusTxt}`;
     }
     const vname = it.cat.nameTh || it.cat.nameEn;
     return `<strong>${childLabel(it.child)}</strong> — ${vname} ${it.dose.label} — ${statusLabel[it.status]}`;
@@ -3229,6 +3236,7 @@ document.getElementById('dt-add').addEventListener('click', async () => {
   if (!selectedDentistChild) return;
   const dateInput = document.getElementById('dt-date');
   const noteInput = document.getElementById('dt-note');
+  const timeInput = document.getElementById('dt-time');
   const milkInput = document.getElementById('dt-milk');
   const permInput = document.getElementById('dt-permanent');
   const decayInput = document.getElementById('dt-decayed');
@@ -3239,6 +3247,7 @@ document.getElementById('dt-add').addEventListener('click', async () => {
   const isFuture = dateInput.value > todayISO;
   const values = {
     date: dateInput.value,
+    time: timeInput.value.trim(),
     note: noteInput.value.trim(),
     milk: milkInput.value !== '' ? parseInt(milkInput.value, 10) : null,
     permanent: permInput.value !== '' ? parseInt(permInput.value, 10) : null,
@@ -3252,7 +3261,7 @@ document.getElementById('dt-add').addEventListener('click', async () => {
     cancelDentistEdit();
   } else {
     dentistRecords.push(Object.assign({ id: genId(), member: selectedDentistChild }, values));
-    dateInput.value = ''; noteInput.value = ''; milkInput.value = ''; permInput.value = ''; decayInput.value = ''; costInput.value = ''; confirmedInput.checked = false;
+    dateInput.value = ''; timeInput.value = ''; noteInput.value = ''; milkInput.value = ''; permInput.value = ''; decayInput.value = ''; costInput.value = ''; confirmedInput.checked = false;
     document.getElementById('dt-confirmed-wrap').style.display = 'none';
   }
   await saveDentistRecords(); render();
