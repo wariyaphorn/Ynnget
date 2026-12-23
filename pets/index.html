@@ -3320,6 +3320,22 @@ function careLogDaySummary(catId, d) {
   if (!fluidOn && !medItems.length) return null;
   return { fluidOn, doses, total: fluidTotal(doses), medItems };
 }
+const symOpenIds = new Set();
+function symDayItems(list) {
+  return list.map(x => {
+    const open = symOpenIds.has(x.id);
+    const hasDetail = !!(x.detail && x.detail.trim());
+    return { k: x.time || '99:99', h: `<div style="border-left:4px solid #C0504D;background:var(--card);border-bottom:1px solid var(--border);padding:5px 8px;">
+        <div class="row-between" style="gap:6px;">
+          <span style="font-size:13.5px;">${x.time ? '<strong>' + symEsc(x.time) + '</strong> ' : ''}🩺 ${symEsc(x.type)}${x.severity ? ' <span class="muted">[' + SYMPTOM_SEV[x.severity] + ']</span>' : ''}${(x.photos && x.photos.length) ? ` <button class="btn" data-symrow-photos="${x.id}" style="padding:0 7px;font-size:12px;">🖼 ${x.photos.length}</button>` : ''}</span>
+          <span style="white-space:nowrap;">
+            ${hasDetail ? `<button class="del-btn" data-symrow-toggle="${x.id}" aria-label="${open ? 'ย่อ' : 'ขยาย'}รายละเอียด" aria-expanded="${open}" style="margin-right:2px;">${open ? '▴' : '▾'}</button>` : ''}<button class="del-btn" data-symrow-edit="${x.id}" aria-label="แก้ไข">✏️</button>
+          </span>
+        </div>
+        ${open && hasDetail ? `<div class="muted" style="font-size:12.5px;margin-top:2px;white-space:pre-wrap;">${symEsc(x.detail)}</div>` : ''}
+      </div>` };
+  });
+}
 function careDayItems(c, d) {
   const items = [];
   const wrap = (k, inner) => ({ k: k || '99:99', h: `<div style="border-left:4px solid #9B7FC4;background:var(--card);border-bottom:1px solid var(--border);padding:5px 8px;"><div class="row-between" style="gap:6px;"><span style="font-size:13.5px;">${k ? '<strong>' + symEsc(k) + '</strong> ' : ''}${inner}</span><span style="white-space:nowrap;"><button class="del-btn" data-care-edit="${d}" aria-label="แก้ไข" title="เปิดการ์ดน้ำเกลือ/ยาของวันนี้" style="margin-right:2px;">✏️</button></span></div></div>` });
@@ -3351,10 +3367,13 @@ function renderExcretionSection() {
   document.getElementById('ex-photo-note').textContent = photoCount ? `รูปแนบทั้งหมด ${photoCount} รูป (ใช้พื้นที่ประมาณ ${(photoCount * 0.15).toFixed(1)} MB จากพื้นที่ฟรี 1 GB ใช้ร่วมกับทั้งแอพ) ลบรายการเก่าเพื่อคืนพื้นที่ได้` : '';
   const careDays = {};
   careLogs.filter(l => l.catId === selectedCareCat).forEach(l => { const c = careLogDaySummary(selectedCareCat, l.date); if (c) careDays[l.date] = c; });
-  if (!mine.length && !Object.keys(careDays).length) { list.innerHTML = '<p class="empty">ยังไม่มีบันทึก</p>'; return; }
+  const symDays = {};
+  symptomLogs.filter(x => x.catId === selectedCareCat && x.date).forEach(x => { (symDays[x.date] = symDays[x.date] || []).push(x); });
+  if (!mine.length && !Object.keys(careDays).length && !Object.keys(symDays).length) { list.innerHTML = '<p class="empty">ยังไม่มีบันทึก</p>'; return; }
   const byDate = {};
   mine.forEach(x => { (byDate[x.date] = byDate[x.date] || []).push(x); });
   Object.keys(careDays).forEach(d => { if (!byDate[d]) byDate[d] = []; });
+  Object.keys(symDays).forEach(d => { if (!byDate[d]) byDate[d] = []; });
   let dates = Object.keys(byDate).sort().reverse();
   const total = dates.length;
   const todayIso = toISO(new Date());
@@ -3371,7 +3390,7 @@ function renderExcretionSection() {
     const tp = rows.filter(r => r.kind === 'toilet' && r.pending).length;
     const sf = rows.filter(r => r.kind === 'selffeed'), sfg = sf.reduce((t, r) => t + (Number(r.amount) || 0), 0);
     const sw = rows.filter(r => r.kind === 'selfwater'), swml = sw.reduce((t, r) => t + (Number(r.amount) || 0), 0);
-    const sum = [tp ? `⏳ ${tp}` : '', sf.length ? `🐾 ${sf.length}${sfg ? ' · ' + sfg + ' g' : ''}` : '', sw.length ? `💧 ${sw.length}${swml ? ' · ' + swml + ' มล.' : ''}` : '', w.length ? `🚰 ${w.length}${ml ? ' · ' + ml + ' มล.' : ''}` : '', fd.length ? `🍽 ${fd.length}${fg ? ' · ' + fg + ' g' : ''}` : '', pn ? `💩 ${pn}` : '', un ? `🚽 ${un}` : '', careDays[d] && careDays[d].fluidOn ? `💧น้ำเกลือ${careDays[d].doses.length > 1 ? ' ' + careDays[d].doses.length + 'ครั้ง' : ''}${careDays[d].total ? ' ' + careDays[d].total + ' มล.' : ''}` : '', careDays[d] && careDays[d].medItems.length ? `💊 ${careDays[d].medItems.length}` : ''].filter(Boolean).join('  ');
+    const sum = [tp ? `⏳ ${tp}` : '', sf.length ? `🐾 ${sf.length}${sfg ? ' · ' + sfg + ' g' : ''}` : '', sw.length ? `💧 ${sw.length}${swml ? ' · ' + swml + ' มล.' : ''}` : '', w.length ? `🚰 ${w.length}${ml ? ' · ' + ml + ' มล.' : ''}` : '', fd.length ? `🍽 ${fd.length}${fg ? ' · ' + fg + ' g' : ''}` : '', pn ? `💩 ${pn}` : '', un ? `🚽 ${un}` : '', careDays[d] && careDays[d].fluidOn ? `💧น้ำเกลือ${careDays[d].doses.length > 1 ? ' ' + careDays[d].doses.length + 'ครั้ง' : ''}${careDays[d].total ? ' ' + careDays[d].total + ' มล.' : ''}` : '', careDays[d] && careDays[d].medItems.length ? `💊 ${careDays[d].medItems.length}` : '', symDays[d] ? `🩺 ${symDays[d].length}` : ''].filter(Boolean).join('  ');
     const isToday = d === todayIso;
     const open = exOpenDays.has(d);
     const wd = new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'short' });
@@ -3388,7 +3407,7 @@ function renderExcretionSection() {
           </span>
         </div>
         ${x.note ? `<div class="muted" style="font-size:12.5px;margin-top:1px;">${symEsc(x.note)}</div>` : ''}
-      </div>` })).concat(careDays[d] ? careDayItems(careDays[d], d) : []).sort((a, b) => a.k.localeCompare(b.k)).map(i => i.h).join('') : '';
+      </div>` })).concat(careDays[d] ? careDayItems(careDays[d], d) : []).concat(symDays[d] ? symDayItems(symDays[d]) : []).sort((a, b) => a.k.localeCompare(b.k)).map(i => i.h).join('') : '';
     return `<div style="margin-bottom:10px;border-radius:10px;overflow:visible;">${head}${body}</div>`;
   }).join('') + (total > 7 ? `<button class="btn" id="ex-toggle-all" style="width:100%;">${exShowAll ? 'แสดงเฉพาะ 7 วันล่าสุด' : 'ดูเพิ่ม (ทั้งหมด ' + total + ' วัน)'}</button>` : '');
   list.querySelectorAll('[data-ex-day]').forEach(b => b.addEventListener('click', () => {
@@ -3399,6 +3418,22 @@ function renderExcretionSection() {
   const tg = document.getElementById('ex-toggle-all');
   if (tg) tg.addEventListener('click', () => { exShowAll = !exShowAll; renderExcretionSection(); });
   list.querySelectorAll('[data-ex-edit]').forEach(b => b.addEventListener('click', () => startExEdit(b.dataset.exEdit)));
+  list.querySelectorAll('[data-symrow-toggle]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.symrowToggle;
+    if (symOpenIds.has(id)) symOpenIds.delete(id); else symOpenIds.add(id);
+    renderExcretionSection();
+  }));
+  list.querySelectorAll('[data-symrow-edit]').forEach(b => b.addEventListener('click', () => startSymptomEdit(b.dataset.symrowEdit)));
+  list.querySelectorAll('[data-symrow-photos]').forEach(b => b.addEventListener('click', async () => {
+    const x = symptomLogs.find(l => l.id === b.dataset.symrowPhotos);
+    if (!x) return;
+    const pages = [];
+    for (const ph of (x.photos || [])) {
+      try { const r = await window.storage.get(symPhotoKey(x.id, ph.id)); pages.push(r && r.value ? r.value : ''); } catch (e) { pages.push(''); }
+    }
+    if (!pages.filter(Boolean).length) { alert('ไม่พบรูป'); return; }
+    openPhotoModal(pages);
+  }));
   list.querySelectorAll('[data-care-edit]').forEach(b => b.addEventListener('click', () => {
     const l = findCareLog(selectedCareCat, b.dataset.careEdit);
     if (l) startCareLogEdit(l.id, true);
@@ -3537,11 +3572,12 @@ document.getElementById('ex-export-csv').addEventListener('click', () => {
   const mine = exMine().sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')));
   const careRows = [];
   careLogs.filter(l => l.catId === selectedCareCat).forEach(l => { const c = careLogDaySummary(selectedCareCat, l.date); if (c) careLogDayLines(c).forEach((t, i) => careRows.push({ date: l.date, kind: i === 0 && c.fluidOn ? 'น้ำเกลือ' : 'ยา', text: t.replace(/^[^:]*: /, '') })); });
+  symptomLogs.filter(x => x.catId === selectedCareCat).forEach(x => careRows.push({ date: x.date, time: x.time || '', kind: 'อาการ', text: x.type + (x.severity ? ' [' + SYMPTOM_SEV[x.severity].replace(/^\S+\s/, '') + ']' : '') + (x.detail ? ' - ' + x.detail.replace(/\s*\n\s*/g, ' ') : '') }));
   if (!mine.length && !careRows.length) { alert('ยังไม่มีบันทึกให้ Export'); return; }
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   const lines = [['วันที่', 'เวลา', 'ประเภท', 'ปริมาณน้ำ (มล.)', 'อาหาร', 'ปริมาณอาหาร (g)', 'ลักษณะ/ปริมาณ', 'สี/อื่นๆ', 'หมายเหตุ', 'จำนวนรูป', 'ระดับการกิน/ชาม'].map(q).join(',')];
   mine.forEach(x => lines.push([x.date, x.time || '', EX_KINDS[x.kind] || x.kind, exIsWater(x.kind) && x.amount != null ? x.amount : '', exIsFeed(x.kind) ? ((foodCatalog.find(f => f.id === x.foodId) || {}).name || x.foodName || '') : '', exIsFeed(x.kind) && x.amount != null ? x.amount : '', (EX_FORMS[x.kind] && EX_FORMS[x.kind].opts[x.form]) || '', x.color || '', x.note || '', (x.photos || []).length, x.kind === 'toilet' ? (x.pending ? 'รอเช็ค' : 'ไม่พบอะไร') : x.kind === 'bowl' ? ((BOWL_WHEN[x.bowlWhen] || '') + ' ' + (BOWL_LEVELS[x.bowlLevel] || '')).trim() : (EX_LEVELS[x.level] || '')].map(q).join(',')));
-  careRows.sort((a, b) => a.date.localeCompare(b.date)).forEach(r => lines.push([r.date, '', r.kind, '', '', '', '', '', r.text, '', ''].map(q).join(',')));
+  careRows.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).forEach(r => lines.push([r.date, r.time || '', r.kind, '', '', '', '', '', r.text, '', ''].map(q).join(',')));
   const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
