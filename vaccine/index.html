@@ -218,6 +218,7 @@
     <button class="page-tab" data-page="checkup">นัดหมอ</button>
     <button class="page-tab" data-page="questions" id="questions-tab">คำถามหมอ</button>
     <button class="page-tab" data-page="illness">เจ็บป่วย</button>
+    <button class="page-tab" data-page="meds">ยาที่บ้าน</button>
     <button class="page-tab" data-page="labs">ผลตรวจ</button>
     <button class="page-tab" data-page="growth">การเจริญเติบโต</button>
     <button class="page-tab" data-page="expenses">ค่าใช้จ่าย</button>
@@ -421,6 +422,82 @@
           <button class="btn" id="q-cancel-edit" style="display:none;">ยกเลิกการแก้ไข</button>
         </div>
         <p id="q-error" style="color:#E8604C;font-size:13px;display:none;margin:8px 0 0;">พิมพ์คำถามก่อนกดบันทึก</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="page-meds" class="page">
+    <section>
+      <div class="card">
+        <h2>💊 ยาที่บ้าน</h2>
+        <p class="muted" style="margin:0 0 10px;">จดยาของแต่ละคนไว้ เปิดให้หมอดูได้ว่าตอนนี้ที่บ้านมียาอะไร จดตามฉลากหรือที่หมอสั่งเท่านั้น ขนาดและวิธีใช้ให้ถามหมอหรือเภสัชกร</p>
+        <div class="child-tabs" id="med-tabs"></div>
+        <label style="display:flex;align-items:center;gap:6px;margin:8px 0;font-size:13.5px;cursor:pointer;"><input type="checkbox" id="med-show-done" style="width:auto;"> แสดงยาที่ใช้หมดแล้วด้วย</label>
+        <div id="med-list"></div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="med-copy-text">📋 คัดลอกรายการยาเป็นข้อความ</button>
+        </div>
+        <p class="muted" id="med-copy-status" style="margin:6px 0 0;font-size:12.5px;"></p>
+      </div>
+    </section>
+    <section>
+      <div class="card">
+        <h2 id="med-form-title">+ เพิ่มยา</h2>
+        <div class="form-grid g2">
+          <div>
+            <label class="field-label" for="med-member">ของใคร</label>
+            <select id="med-member"></select>
+          </div>
+          <div>
+            <label class="field-label" for="med-status">สถานะ</label>
+            <select id="med-status">
+              <option value="using">กำลังใช้อยู่</option>
+              <option value="stock">เหลือที่บ้าน (ยังไม่ได้ใช้ตอนนี้)</option>
+              <option value="done">ใช้หมดแล้ว</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-label" for="med-name">ชื่อยา</label>
+        <input type="text" id="med-name" placeholder="เช่น Calpol / Paracetamol (ชื่อการค้า / ชื่อสามัญ)">
+        <label class="field-label" for="med-form">รูปแบบ / ความแรง (ตามฉลาก)</label>
+        <input type="text" id="med-form" placeholder="เช่น น้ำเชื่อม 120 mg/5 mL">
+        <div class="form-grid g2">
+          <div>
+            <label class="field-label" for="med-purpose">ใช้รักษาอะไร</label>
+            <input type="text" id="med-purpose" placeholder="เช่น ลดไข้">
+          </div>
+          <div>
+            <label class="field-label" for="med-source">ใครสั่ง / ซื้อที่ไหน</label>
+            <input type="text" id="med-source" list="chk-hospital-list" placeholder="เช่น รพ.ไทยนครินทร์ / ซื้อเอง">
+          </div>
+        </div>
+        <div class="form-grid g3">
+          <div>
+            <label class="field-label" for="med-received">วันที่ได้รับ</label>
+            <input type="date" id="med-received">
+          </div>
+          <div>
+            <label class="field-label" for="med-opened">วันเปิดใช้</label>
+            <input type="date" id="med-opened">
+          </div>
+          <div>
+            <label class="field-label" for="med-expiry">วันหมดอายุ</label>
+            <input type="date" id="med-expiry">
+          </div>
+        </div>
+        <p class="muted" style="margin:4px 0 8px;font-size:12.5px;">ยาน้ำบางชนิดมีอายุหลังเปิดขวดสั้นกว่าวันหมดอายุบนกล่อง ให้ดูที่ฉลากหรือถามเภสัชกร</p>
+        <label class="field-label" for="med-note">หมายเหตุ</label>
+        <textarea id="med-note" rows="2" style="width:100%;" placeholder="ไม่บังคับ"></textarea>
+        <div style="margin:10px 0;">
+          <label class="field-label" for="med-photo">รูปขวด/ฉลากยา (ไม่บังคับ ได้ 1 รูป)</label>
+          <input type="file" id="med-photo" accept="image/*">
+          <p class="muted" id="med-photo-status" style="margin:4px 0 0;"></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" id="med-save" style="flex:1;">+ บันทึกยา</button>
+          <button class="btn" id="med-cancel" style="display:none;">ยกเลิก</button>
+        </div>
+        <p id="med-error" style="color:#E8604C;font-size:13px;display:none;margin:8px 0 0;">พิมพ์ชื่อยาก่อนกดบันทึก</p>
       </div>
     </section>
   </div>
@@ -1071,6 +1148,7 @@ async function load() {
   try { const r = await window.storage.get(LAB_RECORDS_KEY); labRecords = r ? JSON.parse(r.value) : []; } catch (e) { labRecords = []; }
   try { const r = await window.storage.get(LAB_CUSTOM_KEY); labCustom = r ? JSON.parse(r.value) : []; } catch (e) { labCustom = []; }
   try { const r = await window.storage.get(QUESTION_KEY); questionRecords = r ? JSON.parse(r.value) : []; } catch (e) { questionRecords = []; }
+  try { const r = await window.storage.get(MED_KEY); medRecords = r ? JSON.parse(r.value) : []; } catch (e) { medRecords = []; }
   try { const r = await window.storage.get(ILLNESS_TYPES_KEY); illnessCustomTypes = r ? JSON.parse(r.value) : []; } catch (e) { illnessCustomTypes = []; }
   try { const r = await window.storage.get(GROWTH_RECORDS_KEY); growthRecords = r ? JSON.parse(r.value) : defaultGrowthRecords(); } catch (e) { growthRecords = defaultGrowthRecords(); }
   try { const r = await window.storage.get(ADULTS_KEY); adults = r && JSON.parse(r.value).length ? JSON.parse(r.value) : defaultAdults(); } catch (e) { adults = defaultAdults(); }
@@ -2444,7 +2522,14 @@ const LAB_CATALOG = [
   { k: 'NRBCP', g: 'cbc', l: 'nRBC %', u: '/100 WBC', a: ['nucleatedredcellpct', 'nrbcpct'] },
   { k: 'PLTSMEAR', g: 'cbc', l: 'PLT smear', t: 'text', a: ['pltsmear', 'plateletsmear'] },
   { k: 'RBCMORPH', g: 'cbc', l: 'RBC morphology', t: 'text', a: ['rbcmorphology'] },
-  { k: 'MICROCYTE', g: 'cbc', l: 'Microcyte', t: 'text' },
+  { k: 'MICROCYTE', g: 'cbc', l: 'Microcyte', t: 'text', a: ['microcytes'] },
+  { k: 'ANISO', g: 'cbc', l: 'Anisocytosis', t: 'text' },
+  { k: 'POIKILO', g: 'cbc', l: 'Poikilocytosis', t: 'text' },
+  { k: 'MACROCYTE', g: 'cbc', l: 'Macrocyte', t: 'text', a: ['macrocytes'] },
+  { k: 'TARGETCELL', g: 'cbc', l: 'Target cell', t: 'text', a: ['targetcells'] },
+  { k: 'OVALOCYTE', g: 'cbc', l: 'Ovalocyte', t: 'text', a: ['ovalocytes'] },
+  { k: 'SCHISTOCYTE', g: 'cbc', l: 'Schistocyte', t: 'text', a: ['schistocytes'] },
+  { k: 'HYPOCHROMIA', g: 'cbc', l: 'Hypochromia', t: 'text', a: ['hypochromic'] },
   { k: 'NRBCA', g: 'cbc', l: 'nRBC #', u: 'x10³/µL', a: ['nucleatedredcellabs', 'nrbcabs'] },
   { k: 'BUN', g: 'chem', l: 'BUN', u: 'mg/dL' },
   { k: 'CREA', g: 'chem', l: 'Creatinine', u: 'mg/dL', a: ['creatinine', 'crea', 'cre'] },
@@ -2662,6 +2747,204 @@ document.getElementById('q-add').addEventListener('click', async () => {
 });
 document.getElementById('q-cancel-edit').addEventListener('click', () => { resetQuestionForm(); });
 
+// ---------------- ยาที่บ้าน ----------------
+const MED_KEY = 'child-home-meds';
+const medPhotoKey = id => 'child-med-photo-' + id;
+let medRecords = [];
+let medTab = 'all';          // 'all' | slug | '__shared'
+let editingMedId = null;
+let medPendingPhoto = null, medRemovePhoto = false;
+const MED_STATUS = { using: 'กำลังใช้อยู่', stock: 'เหลือที่บ้าน', done: 'ใช้หมดแล้ว' };
+async function saveMedRecords() { try { await window.storage.set(MED_KEY, JSON.stringify(medRecords)); } catch (e) { console.error(e); } }
+function medOwnerName(slug) {
+  if (slug === '__shared') return 'ใช้ร่วมกัน';
+  const m = findMember(slug); return m ? childLabel(m) : '(ไม่พบสมาชิก)';
+}
+function medExpiryInfo(r) {
+  if (!r.expiry || r.status === 'done') return null;
+  const days = Math.round((new Date(r.expiry + 'T00:00:00') - new Date(toISO(new Date()) + 'T00:00:00')) / 86400000);
+  if (days < 0) return { txt: 'หมดอายุแล้ว', bg: '#FBE9E5', fg: '#B14A34' };
+  if (days <= 30) return { txt: 'ใกล้หมดอายุ (อีก ' + days + ' วัน)', bg: '#FFF1DD', fg: '#B26A00' };
+  return null;
+}
+function medSorted(list) {
+  const rank = { using: 0, stock: 1, done: 2 };
+  return list.slice().sort((a, b) => (rank[a.status] - rank[b.status]) || String(a.name || '').localeCompare(String(b.name || '')));
+}
+function medVisible() {
+  const showDone = document.getElementById('med-show-done') && document.getElementById('med-show-done').checked;
+  return medRecords.filter(r => (medTab === 'all' || r.member === medTab) && (showDone || r.status !== 'done'));
+}
+function medFillMemberSelect(keep) {
+  const sel = document.getElementById('med-member'); if (!sel) return;
+  const all = [...children, ...adults];
+  const cur = keep || sel.value;
+  sel.innerHTML = all.map(m => `<option value="${escAttr(m.slug)}">${escAttr(childLabel(m))}</option>`).join('') + '<option value="__shared">ใช้ร่วมกัน (ทุกคน)</option>';
+  const want = cur && Array.from(sel.options).some(o => o.value === cur) ? cur : ((medTab !== 'all' && Array.from(sel.options).some(o => o.value === medTab)) ? medTab : (all[0] ? all[0].slug : '__shared'));
+  sel.value = want;
+}
+function resetMedForm() {
+  editingMedId = null; medPendingPhoto = null; medRemovePhoto = false;
+  ['med-name', 'med-form', 'med-purpose', 'med-source', 'med-received', 'med-opened', 'med-expiry', 'med-note'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('med-status').value = 'using';
+  document.getElementById('med-photo').value = ''; document.getElementById('med-photo-status').textContent = '';
+  document.getElementById('med-form-title').textContent = '+ เพิ่มยา';
+  document.getElementById('med-save').textContent = '+ บันทึกยา';
+  document.getElementById('med-cancel').style.display = 'none';
+  document.getElementById('med-error').style.display = 'none';
+  medFillMemberSelect();
+}
+function fillMedForm(r, asCopy) {
+  medFillMemberSelect(r.member);
+  document.getElementById('med-name').value = r.name || '';
+  document.getElementById('med-form').value = r.form || '';
+  document.getElementById('med-purpose').value = r.purpose || '';
+  document.getElementById('med-source').value = r.source || '';
+  document.getElementById('med-received').value = asCopy ? '' : (r.received || '');
+  document.getElementById('med-opened').value = asCopy ? '' : (r.opened || '');
+  document.getElementById('med-expiry').value = asCopy ? '' : (r.expiry || '');
+  document.getElementById('med-note').value = asCopy ? '' : (r.note || '');
+  document.getElementById('med-status').value = asCopy ? 'using' : (r.status || 'using');
+  document.getElementById('med-photo-status').textContent = (!asCopy && r.photo) ? '📷 มีรูปเดิมอยู่ (เลือกรูปใหม่เพื่อแทนที่)' : '';
+  document.getElementById('med-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function medLineText(r) {
+  const parts = [r.name];
+  if (r.form) parts.push(r.form);
+  let s = '• ' + parts.join(' ');
+  const extra = [];
+  if (r.purpose) extra.push('ใช้: ' + r.purpose);
+  if (r.source) extra.push('จาก: ' + r.source);
+  if (r.received) extra.push('ได้รับ ' + fmtDateStr(r.received));
+  if (r.opened) extra.push('เปิดใช้ ' + fmtDateStr(r.opened));
+  if (r.expiry) extra.push('หมดอายุ ' + fmtDateStr(r.expiry));
+  if (r.status && r.status !== 'using') extra.push(MED_STATUS[r.status]);
+  if (r.note) extra.push(r.note);
+  return s + (extra.length ? ' (' + extra.join(' · ') + ')' : '');
+}
+function medBuildText() {
+  const list = medSorted(medVisible()); if (!list.length) return '';
+  const owners = []; list.forEach(r => { if (!owners.includes(r.member)) owners.push(r.member); });
+  return 'ยาที่บ้าน (ข้อมูลวันที่ ' + fmtDateStr(toISO(new Date())) + ')\n' + owners.map(o => medOwnerName(o) + '\n' + list.filter(r => r.member === o).map(medLineText).join('\n')).join('\n\n');
+}
+function renderMedsTab() {
+  const tabsWrap = document.getElementById('med-tabs'); if (!tabsWrap) return;
+  const all = [...children, ...adults];
+  if (medTab !== 'all' && medTab !== '__shared' && !all.some(m => m.slug === medTab)) medTab = 'all';
+  const ms = document.getElementById('med-member');
+  if (ms && ms.options.length !== all.length + 1) medFillMemberSelect();
+  const cnt = slug => medRecords.filter(r => (slug === 'all' || r.member === slug) && r.status !== 'done').length;
+  const tabs = [['all', 'ทั้งหมด']].concat(all.map(m => [m.slug, childLabel(m)])).concat([['__shared', 'ใช้ร่วมกัน']]);
+  tabsWrap.innerHTML = '';
+  tabs.forEach(([k, n]) => {
+    const c = cnt(k); const b = document.createElement('button');
+    b.className = 'child-tab' + (medTab === k ? ' active' : ''); b.textContent = n + (c ? ' (' + c + ')' : '');
+    b.addEventListener('click', () => { medTab = k; if (!editingMedId) medFillMemberSelect(k === 'all' ? undefined : k); renderMedsTab(); });
+    tabsWrap.appendChild(b);
+  });
+  const listEl = document.getElementById('med-list');
+  const vis = medSorted(medVisible());
+  const item = r => {
+    const ex = medExpiryInfo(r);
+    const line2 = [r.form, r.purpose ? 'ใช้: ' + r.purpose : '', r.source ? 'จาก: ' + r.source : ''].filter(Boolean).map(escAttr).join(' · ');
+    const dates = [r.received ? 'ได้รับ ' + fmtDateStr(r.received) : '', r.opened ? 'เปิดใช้ ' + fmtDateStr(r.opened) : '', r.expiry ? 'หมดอายุ ' + fmtDateStr(r.expiry) : ''].filter(Boolean).join(' · ');
+    return `<div class="visit-card" style="${r.status === 'done' ? 'opacity:.7;' : ''}">
+      <div style="display:flex;gap:8px;align-items:flex-start;">
+        <div style="flex:1;min-width:0;">
+          <p style="margin:0;font-size:15px;font-weight:600;">${escAttr(r.name)}${ex ? `<span class="type-badge" style="background:${ex.bg};color:${ex.fg};">${ex.txt}</span>` : ''}</p>
+          ${line2 ? `<p class="muted" style="margin:3px 0 0;font-size:13px;">${line2}</p>` : ''}
+          ${dates ? `<p class="muted" style="margin:3px 0 0;font-size:12.5px;">${dates}</p>` : ''}
+          ${r.note ? `<p class="muted" style="margin:3px 0 0;font-size:12.5px;white-space:pre-wrap;">${escAttr(r.note)}</p>` : ''}
+          <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select class="med-st" data-mid="${r.id}" style="width:auto;font-size:12.5px;padding:3px 6px;">${Object.keys(MED_STATUS).map(k => `<option value="${k}"${r.status === k ? ' selected' : ''}>${MED_STATUS[k]}</option>`).join('')}</select>
+            ${r.photo ? `<button class="btn" data-mphoto="${r.id}" style="font-size:12px;padding:3px 10px;">📷 ดูรูป</button>` : ''}
+            ${medTab === 'all' ? `<span class="muted" style="font-size:12px;">${escAttr(medOwnerName(r.member))}</span>` : ''}
+          </div>
+        </div>
+        <span style="display:flex;flex-direction:column;gap:2px;flex:none;">
+          <button class="del-btn" data-medit="${r.id}" aria-label="แก้ไข">✏️</button>
+          <button class="del-btn" data-mcopy="${r.id}" aria-label="คัดลอกยานี้เป็นขวดใหม่" title="คัดลอกยานี้เป็นขวดใหม่">📋</button>
+          <button class="del-btn" data-mdel="${r.id}" aria-label="ลบ">✕</button>
+        </span>
+      </div>
+    </div>`;
+  };
+  if (!vis.length) listEl.innerHTML = '<p class="empty">ยังไม่มียาที่บันทึกไว้</p>';
+  else if (medTab === 'all') {
+    const owners = []; vis.forEach(r => { if (!owners.includes(r.member)) owners.push(r.member); });
+    listEl.innerHTML = owners.map(o => '<h3 style="margin:10px 0 6px;font-size:14px;">' + escAttr(medOwnerName(o)) + '</h3>' + vis.filter(r => r.member === o).map(item).join('')).join('');
+  } else listEl.innerHTML = vis.map(item).join('');
+  listEl.querySelectorAll('.med-st').forEach(s => s.addEventListener('change', async () => {
+    const r = medRecords.find(x => x.id === s.dataset.mid); if (!r) return;
+    r.status = s.value; await saveMedRecords(); renderMedsTab();
+  }));
+  listEl.querySelectorAll('[data-medit]').forEach(b => b.addEventListener('click', () => {
+    const r = medRecords.find(x => x.id === b.dataset.medit); if (!r) return;
+    resetMedForm(); editingMedId = r.id; fillMedForm(r, false);
+    document.getElementById('med-form-title').textContent = '✏️ แก้ไขยา';
+    document.getElementById('med-save').textContent = '💾 บันทึกการแก้ไข';
+    document.getElementById('med-cancel').style.display = 'inline-block';
+  }));
+  listEl.querySelectorAll('[data-mcopy]').forEach(b => b.addEventListener('click', () => {
+    const r = medRecords.find(x => x.id === b.dataset.mcopy); if (!r) return;
+    resetMedForm(); fillMedForm(r, true);
+    document.getElementById('med-form-title').textContent = '📋 ยาขวดใหม่ (คัดลอกจากเดิม ใส่วันที่ใหม่)';
+  }));
+  listEl.querySelectorAll('[data-mdel]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('ลบยานี้ใช่ไหม?')) return;
+    const r = medRecords.find(x => x.id === b.dataset.mdel);
+    medRecords = medRecords.filter(x => x.id !== b.dataset.mdel);
+    await saveMedRecords();
+    if (r && r.photo) { try { await window.storage.set(medPhotoKey(r.id), ''); } catch (e) {} }
+    renderMedsTab();
+  }));
+  listEl.querySelectorAll('[data-mphoto]').forEach(b => b.addEventListener('click', async () => {
+    try { const v = await window.storage.get(medPhotoKey(b.dataset.mphoto)); labShowPhotos([v && v.value]); } catch (e) { alert('โหลดรูปไม่สำเร็จ'); }
+  }));
+}
+document.getElementById('med-show-done').addEventListener('change', renderMedsTab);
+document.getElementById('med-photo').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0]; const st = document.getElementById('med-photo-status'); if (!f) return;
+  st.textContent = 'กำลังประมวลผลรูป...';
+  try { medPendingPhoto = await labCompressImage(f); medRemovePhoto = false; st.textContent = '✅ เตรียมรูปแล้ว (บันทึกตอนกด "บันทึก")'; }
+  catch (err) { console.error(err); medPendingPhoto = null; st.textContent = 'แนบรูปไม่สำเร็จ'; }
+});
+document.getElementById('med-cancel').addEventListener('click', resetMedForm);
+document.getElementById('med-save').addEventListener('click', async () => {
+  const name = document.getElementById('med-name').value.trim();
+  const err = document.getElementById('med-error');
+  if (!name) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  const id = editingMedId || genId();
+  const old = medRecords.find(x => x.id === id);
+  let photo = old ? !!old.photo : false;
+  if (medPendingPhoto) {
+    try { await window.storage.set(medPhotoKey(id), medPendingPhoto); photo = true; }
+    catch (e2) { console.error(e2); alert('บันทึกรูปไม่สำเร็จ ลองใหม่อีกครั้ง'); return; }
+  }
+  const data = {
+    id, member: document.getElementById('med-member').value || '__shared', name,
+    form: document.getElementById('med-form').value.trim(), purpose: document.getElementById('med-purpose').value.trim(),
+    source: document.getElementById('med-source').value.trim(), received: document.getElementById('med-received').value || '',
+    opened: document.getElementById('med-opened').value || '', expiry: document.getElementById('med-expiry').value || '',
+    status: document.getElementById('med-status').value || 'using', note: document.getElementById('med-note').value.trim(), photo
+  };
+  const idx = medRecords.findIndex(x => x.id === id);
+  if (idx > -1) medRecords[idx] = data; else medRecords.push(data);
+  await saveMedRecords();
+  resetMedForm(); renderMedsTab();
+});
+document.getElementById('med-copy-text').addEventListener('click', async () => {
+  const st = document.getElementById('med-copy-status');
+  const txt = medBuildText(); if (!txt) { st.textContent = 'ยังไม่มียาให้คัดลอก'; return; }
+  try { await navigator.clipboard.writeText(txt); st.textContent = '✅ คัดลอกแล้ว นำไปวางในไลน์หรือส่งให้หมอได้'; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
+    st.textContent = ok ? '✅ คัดลอกแล้ว นำไปวางในไลน์หรือส่งให้หมอได้' : 'คัดลอกอัตโนมัติไม่ได้ ให้กดค้างที่ข้อความแล้วคัดลอกเอง';
+  }
+});
+
 let labView = 'records';
 let labTableGroup = 'cbc';
 let labChartKey = 'HB';
@@ -2858,17 +3141,17 @@ function labRenderTable(list) {
   const rows = tests.filter(t => t.g === labTableGroup && recsAll.some(r => hasV(r, t)));
   const recs = recsAll.filter(r => rows.some(t => hasV(r, t)));
   if (!recsAll.length) return '<p class="empty">ยังไม่มีผลตรวจ</p>';
-  const head = `<tr><th style="position:sticky;left:0;background:var(--card);text-align:left;padding:4px 6px;">ค่า</th>${recs.map(r => `<th style="padding:4px 8px;white-space:nowrap;font-weight:600;">${fmtDateStr(r.date)}${labTimeStr(r)}${r.hospital ? '<div class="muted" style="font-size:11px;font-weight:400;">' + escAttr(r.hospital) + '</div>' : ''}</th>`).join('')}</tr>`;
+  const head = `<tr><th style="position:sticky;left:0;background:var(--card);text-align:left;padding:4px 6px;">ค่า</th>${recs.map(r => `<th style="padding:4px 8px;white-space:nowrap;font-weight:600;text-align:left;vertical-align:bottom;">${fmtDateStr(r.date)}${labTimeStr(r)}${r.hospital ? '<div class="muted" style="font-size:11px;font-weight:400;">' + escAttr(r.hospital) + '</div>' : ''}</th>`).join('')}</tr>`;
   const body = rows.map(t => {
     const withRef = recs.filter(r => r.values && r.values[t.k] && labRefStr(r.values[t.k]));
     const refs = withRef.map(r => labRefStr(r.values[t.k]));
     const latestRef = refs.length ? refs[0] : '';
     const mixed = new Set(refs).size > 1;
     return `<tr><td style="position:sticky;left:0;background:var(--card);padding:4px 6px;white-space:nowrap;border-top:1px solid var(--border);">${escAttr(t.l)}${t.u ? ' <span class="muted" style="font-size:11px;">' + escAttr(t.u) + '</span>' : ''}${latestRef ? '<div class="muted" style="font-size:11px;">' + escAttr(latestRef) + (mixed ? ' *' : '') + '</div>' : ''}</td>${recs.map(r => {
-    const c = r.values && r.values[t.k]; if (!c || c.v == null) return '<td style="padding:4px 8px;border-top:1px solid var(--border);text-align:center;color:#aaa;">–</td>';
+    const c = r.values && r.values[t.k]; if (!c || c.v == null) return '<td style="padding:4px 8px;border-top:1px solid var(--border);text-align:left;color:#aaa;">–</td>';
     const f = labFlag(c);
     const rs = labRefStr(c);
-    return `<td title="${rs ? 'ช่วงอ้างอิง ' + escAttr(rs) : ''}" style="padding:4px 8px;border-top:1px solid var(--border);text-align:center;white-space:nowrap;${f ? 'background:' + (f === 'H' ? '#FBE9E5' : '#E5F0F8') + ';' : (labIsPos(t, c) ? 'background:#FBE9E5;' : '')}">${escAttr(labVal(c))}${labFlagHtml(f)}${labDevHtml(c)}${labPosHtml(t, c)}</td>`;
+    return `<td title="${rs ? 'ช่วงอ้างอิง ' + escAttr(rs) : ''}" style="padding:4px 8px;border-top:1px solid var(--border);text-align:left;white-space:nowrap;${f ? 'background:' + (f === 'H' ? '#FBE9E5' : '#E5F0F8') + ';' : (labIsPos(t, c) ? 'background:#FBE9E5;' : '')}">${escAttr(labVal(c))}${labFlagHtml(f)}${labDevHtml(c)}${labPosHtml(t, c)}</td>`;
   }).join('')}</tr>`;}).join('');
   return `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">${groupBtns}</div>${rows.length ? `<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:13px;">${head}${body}</table></div>` : '<p class="empty">ยังไม่มีค่าในกลุ่มนี้</p>'}`;
 }
@@ -3068,6 +3351,7 @@ function render() {
   renderIllnessTab();
   renderLabsTab();
   renderQuestionsTab();
+  renderMedsTab();
   renderGrowthTab();
   renderGrowthChart();
   renderExpenses();
