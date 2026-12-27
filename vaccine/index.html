@@ -3138,25 +3138,26 @@ function labRenderRecords(list) {
 }
 function labRenderTable(list) {
   const tests = labAllTests();
-  const groupBtns = Object.keys(LAB_GROUPS).map(g => `<button type="button" class="btn lab-group-btn ${g === labTableGroup ? 'btn-primary' : ''}" data-g="${g}" style="padding:3px 10px;font-size:12px;">${LAB_GROUPS[g]}</button>`).join(' ');
+  const groupBtns = ['all'].concat(Object.keys(LAB_GROUPS)).map(g => `<button type="button" class="btn lab-group-btn ${g === labTableGroup ? 'btn-primary' : ''}" data-g="${g}" style="padding:3px 10px;font-size:12px;">${g === 'all' ? 'ทั้งหมด' : LAB_GROUPS[g]}</button>`).join(' ');
   const recsAll = list.slice().sort((a, b) => labSortKey(b).localeCompare(labSortKey(a)));
   const hasV = (r, t) => !!(r.values && r.values[t.k] && r.values[t.k].v != null);
-  const rows = tests.filter(t => t.g === labTableGroup && recsAll.some(r => hasV(r, t)));
+  const rows = (labTableGroup === 'all' ? Object.keys(LAB_GROUPS).reduce((acc, g) => acc.concat(tests.filter(t => t.g === g)), []) : tests.filter(t => t.g === labTableGroup)).filter(t => recsAll.some(r => hasV(r, t)));
   const recs = recsAll.filter(r => rows.some(t => hasV(r, t)));
   if (!recsAll.length) return '<p class="empty">ยังไม่มีผลตรวจ</p>';
-  const head = `<tr><th style="position:sticky;left:0;background:var(--card);text-align:left;padding:4px 6px;">ค่า</th>${recs.map(r => `<th style="padding:4px 8px;white-space:nowrap;font-weight:600;text-align:left;vertical-align:bottom;min-width:96px;">${fmtDateStr(r.date)}${labTimeStr(r)}${r.hospital ? '<div class="muted" style="font-size:11px;font-weight:400;">' + escAttr(r.hospital) + '</div>' : ''}</th>`).join('')}</tr>`;
+  const head = `<tr><th style="position:sticky;left:0;background:var(--card);text-align:left;padding:4px 6px;">ค่า</th>${recs.map(r => `<th style="padding:4px 8px;white-space:nowrap;font-weight:600;text-align:center;vertical-align:bottom;min-width:96px;">${fmtDateStr(r.date)}${labTimeStr(r)}${r.hospital ? '<div class="muted" style="font-size:11px;font-weight:400;">' + escAttr(r.hospital) + '</div>' : ''}</th>`).join('')}</tr>`;
   const body = rows.map((t, ti) => {
     const sh = labSubHeadText(t, rows[ti - 1]);
-    const shRow = sh ? `<tr><td colspan="${recs.length + 1}" style="position:sticky;left:0;padding:8px 6px 2px;font-size:12px;font-weight:600;color:var(--sage);border-top:1px solid var(--border);">▸ ${escAttr(sh)}</td></tr>` : '';
+    const grRow = (labTableGroup === 'all' && (ti === 0 || rows[ti - 1].g !== t.g)) ? `<tr><td colspan="${recs.length + 1}" style="position:sticky;left:0;padding:10px 6px 3px;font-size:13px;font-weight:700;background:#EAF6F3;border-top:1px solid var(--border);">${escAttr(LAB_GROUPS[t.g])}</td></tr>` : '';
+    const shRow = grRow + (sh ? `<tr><td colspan="${recs.length + 1}" style="position:sticky;left:0;padding:8px 6px 2px;font-size:12px;font-weight:600;color:var(--sage);border-top:1px solid var(--border);">▸ ${escAttr(sh)}</td></tr>` : '');
     const withRef = recs.filter(r => r.values && r.values[t.k] && labRefStr(r.values[t.k]));
     const refs = withRef.map(r => labRefStr(r.values[t.k]));
     const latestRef = refs.length ? refs[0] : '';
     const mixed = new Set(refs).size > 1;
     return shRow + `<tr><td style="position:sticky;left:0;background:var(--card);padding:4px 6px;white-space:nowrap;border-top:1px solid var(--border);">${escAttr(t.l)}${t.u ? ' <span class="muted" style="font-size:11px;">' + escAttr(t.u) + '</span>' : ''}${latestRef ? '<div class="muted" style="font-size:11px;">' + escAttr(latestRef) + (mixed ? ' *' : '') + '</div>' : ''}</td>${recs.map(r => {
-    const c = r.values && r.values[t.k]; if (!c || c.v == null) return '<td style="padding:4px 8px;border-top:1px solid var(--border);text-align:left;color:#aaa;">–</td>';
+    const c = r.values && r.values[t.k]; if (!c || c.v == null) return '<td style="padding:4px 8px;border-top:1px solid var(--border);text-align:center;color:#aaa;">–</td>';
     const f = labFlag(c);
     const rs = labRefStr(c);
-    return `<td title="${rs ? 'ช่วงอ้างอิง ' + escAttr(rs) : ''}" style="padding:4px 8px;border-top:1px solid var(--border);text-align:left;min-width:96px;${t.t === 'text' ? 'white-space:normal;max-width:170px;word-break:break-word;' : 'white-space:nowrap;'}${f ? 'background:' + (f === 'H' ? '#FBE9E5' : '#E5F0F8') + ';' : (labIsPos(t, c) ? 'background:#FBE9E5;' : '')}">${escAttr(labVal(c))}${labFlagHtml(f)}${labDevHtml(c)}${labPosHtml(t, c)}</td>`;
+    return `<td title="${rs ? 'ช่วงอ้างอิง ' + escAttr(rs) : ''}" style="padding:4px 8px;border-top:1px solid var(--border);text-align:center;min-width:96px;${t.t === 'text' ? 'white-space:normal;max-width:170px;word-break:break-word;' : 'white-space:nowrap;'}${f ? 'background:' + (f === 'H' ? '#FBE9E5' : '#E5F0F8') + ';' : (labIsPos(t, c) ? 'background:#FBE9E5;' : '')}">${escAttr(labVal(c))}${labFlagHtml(f)}${labDevHtml(c)}${labPosHtml(t, c)}</td>`;
   }).join('')}</tr>`;}).join('');
   return `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">${groupBtns}</div>${rows.length ? `<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:13px;width:auto;">${head}${body}</table></div>` : '<p class="empty">ยังไม่มีค่าในกลุ่มนี้</p>'}`;
 }
