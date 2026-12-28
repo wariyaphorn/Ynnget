@@ -2180,7 +2180,12 @@ function collectDueItems(catalog, memberList, todayISO, thresholdDate) {
   const items = [];
   memberList.forEach(c => {
     catalog.forEach(cat => {
-      if (cat.repeatable) return;
+      if (cat.repeatable) {
+        // วัคซีนฉีดซ้ำได้: แสดงเฉพาะเข็มที่ลงวันไว้ล่วงหน้า (นัดแล้ว / กะวันไว้เอง)
+        vaccineRecords.filter(r => r.planId === cat.id && r.member === c.slug && r.dateGiven && !r.skipped && r.dateGiven > todayISO && r.dateGiven <= thresholdDate)
+          .forEach(rec => items.push({ child: c, cat, dose: { label: '(ฉีดซ้ำ)' }, date: rec.dateGiven, status: rec.confirmed ? 'booked' : 'planned' }));
+        return;
+      }
       (cat.doses || []).forEach(dose => {
         const rec = vaccineRecords.find(r => r.planId === cat.id && r.doseNumber === dose.doseNumber && r.member === c.slug);
         if (rec && rec.skipped) return;
