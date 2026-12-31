@@ -445,6 +445,7 @@
     <section>
       <div class="subtab-nav" data-group="care">
         <button type="button" data-sub="excr">บันทึกประจำวัน</button>
+        <button type="button" data-sub="stats">📊 สรุป</button>
         <button type="button" data-sub="sym">อาการ</button>
         <button type="button" data-sub="fluid">แผนน้ำเกลือ</button>
         <button type="button" data-sub="med">คลังยา</button>
@@ -452,6 +453,20 @@
         <button type="button" data-sub="admit">แอดมิด</button>
       </div>
     </section>
+    <div class="subpane" data-group="care" data-sub="stats">
+    <section>
+      <div class="card">
+        <h2 style="margin:0 0 6px;">📊 สรุปช่วงเวลา</h2>
+        <div id="ps-range" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"></div>
+        <div id="ps-custom" style="display:none;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+          <input type="date" id="ps-from" style="width:auto;"> <span>ถึง</span> <input type="date" id="ps-to" style="width:auto;">
+        </div>
+        <p class="muted" id="ps-sub" style="margin:0 0 8px;font-size:12.5px;"></p>
+        <div id="ps-body"></div>
+        <p class="muted" style="margin:8px 0 0;font-size:12px;">วันที่ไม่มีบันทึกเลยจะไม่นับในค่าเฉลี่ย ตัวเลขเป็นแค่สรุปจากที่จดไว้ ไม่ได้แปลผลทางการแพทย์</p>
+      </div>
+    </section>
+    </div>
     <div class="subpane" data-group="care" data-sub="sym">
     <section>
       <div class="card">
@@ -694,6 +709,44 @@
     <div class="subpane" data-group="care" data-sub="excr">
     <section>
       <div class="card">
+        <div class="row-between" style="margin-bottom:6px;">
+          <h2 id="care-log-form-title" style="margin:0;">+ 💉 น้ำเกลือ / 💊 ยา ประจำวัน</h2>
+          <button class="btn" id="care-card-toggle" type="button" style="font-size:12px;padding:4px 10px;">▼ เปิด</button>
+        </div>
+        <div id="care-card-body" style="display:none;margin-top:8px;">
+        <p class="muted" style="margin:0 0 10px;font-size:12.5px;">อาหาร น้ำ และขับถ่าย บันทึกในฟอร์มด้านบน (มีเวลา) ที่นี่ใช้สำหรับน้ำเกลือ ยา และหมายเหตุรายวัน</p>
+        <div class="form-grid">
+          <div style="max-width:200px;">
+            <label class="field-label" for="care-date">วันที่</label>
+            <input type="date" id="care-date">
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;"><input type="checkbox" id="care-fluid-given" style="width:auto;"> 💉 ให้น้ำเกลือ (ใต้ผิวหนัง)</label>
+          <div id="care-fluid-amount-wrap" style="display:none;margin-top:6px;">
+            <div id="care-fluid-doses" style="display:flex;flex-direction:column;gap:6px;"></div>
+            <button type="button" class="btn" id="care-fluid-add" style="margin-top:6px;padding:3px 10px;font-size:12px;">+ เพิ่มครั้งที่ให้</button>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="field-label">ยาที่ให้วันนี้ (ติ๊กแล้วกรอกเวลาที่ให้ได้)</label>
+          <div id="care-med-checks" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="care-note">หมายเหตุ</label>
+            <textarea id="care-note" rows="3" placeholder="ไม่บังคับ — พิมพ์ Enter ขึ้นบรรทัดใหม่ได้"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" id="care-log-save" style="flex:1;">+ บันทึก</button>
+          <button class="btn" id="care-log-cancel-edit" style="display:none;">ยกเลิก</button>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="card">
         <h2 id="ex-form-title">🚰 บันทึกป้อนน้ำ / ป้อนอาหาร / อึ / ฉี่</h2>
         <p class="muted" style="margin:0 0 10px;">เลือกประเภท ใส่รายละเอียดสั้นๆ แล้วกดบันทึก เวลาเริ่มต้นคือตอนนี้ แนบรูปได้ (ไว้ให้หมอดู)</p>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
@@ -776,44 +829,6 @@
         <div style="display:flex;gap:8px;">
           <button class="btn btn-primary" id="ex-save" style="flex:1;">+ บันทึก</button>
           <button class="btn" id="ex-cancel-edit" style="display:none;">ยกเลิก</button>
-        </div>
-      </div>
-    </section>
-    <section>
-      <div class="card">
-        <div class="row-between" style="margin-bottom:6px;">
-          <h2 id="care-log-form-title" style="margin:0;">+ 💉 น้ำเกลือ / 💊 ยา ประจำวัน</h2>
-          <button class="btn" id="care-card-toggle" type="button" style="font-size:12px;padding:4px 10px;">▼ เปิด</button>
-        </div>
-        <div id="care-card-body" style="display:none;margin-top:8px;">
-        <p class="muted" style="margin:0 0 10px;font-size:12.5px;">อาหาร น้ำ และขับถ่าย บันทึกในฟอร์มด้านบน (มีเวลา) ที่นี่ใช้สำหรับน้ำเกลือ ยา และหมายเหตุรายวัน</p>
-        <div class="form-grid">
-          <div style="max-width:200px;">
-            <label class="field-label" for="care-date">วันที่</label>
-            <input type="date" id="care-date">
-          </div>
-        </div>
-        <div style="margin-bottom:12px;">
-          <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;"><input type="checkbox" id="care-fluid-given" style="width:auto;"> 💉 ให้น้ำเกลือ (ใต้ผิวหนัง)</label>
-          <div id="care-fluid-amount-wrap" style="display:none;margin-top:6px;">
-            <div id="care-fluid-doses" style="display:flex;flex-direction:column;gap:6px;"></div>
-            <button type="button" class="btn" id="care-fluid-add" style="margin-top:6px;padding:3px 10px;font-size:12px;">+ เพิ่มครั้งที่ให้</button>
-          </div>
-        </div>
-        <div style="margin-bottom:12px;">
-          <label class="field-label">ยาที่ให้วันนี้ (ติ๊กแล้วกรอกเวลาที่ให้ได้)</label>
-          <div id="care-med-checks" style="display:flex;flex-direction:column;gap:6px;"></div>
-        </div>
-        <div class="form-grid">
-          <div>
-            <label class="field-label" for="care-note">หมายเหตุ</label>
-            <textarea id="care-note" rows="3" placeholder="ไม่บังคับ — พิมพ์ Enter ขึ้นบรรทัดใหม่ได้"></textarea>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-primary" id="care-log-save" style="flex:1;">+ บันทึก</button>
-          <button class="btn" id="care-log-cancel-edit" style="display:none;">ยกเลิก</button>
-        </div>
         </div>
       </div>
     </section>
@@ -3356,9 +3371,144 @@ function careLogDayLines(c) {
   if (c.medItems.length) out.push('💊 ยา: ' + c.medItems.map(m => m.name + (m.dosage ? ' ' + m.dosage : '') + (m.times.length ? ' (' + m.times.join(', ') + ')' : '')).join(' · '));
   return out;
 }
+// ---------------- สรุปช่วงเวลา ----------------
+let psDays = 21;
+function psEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function psAddDays(iso, n) { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return toISO(d); }
+function psDaysBetween(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000) + 1; }
+function psMode(nums) {
+  if (!nums.length) return null;
+  const c = {}; nums.forEach(n => { c[n] = (c[n] || 0) + 1; });
+  let best = null, bc = 0; Object.keys(c).forEach(k => { if (c[k] > bc || (c[k] === bc && Number(k) > Number(best))) { best = k; bc = c[k]; } });
+  return Number(best);
+}
+function psNum(n, d) { return n == null ? '–' : (Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toLocaleString('th-TH', { maximumFractionDigits: d || 0 }); }
+function psPct(part, total) { return total ? Math.round(part * 100 / total) + '%' : '–'; }
+function psShare(counts, labels, total) {
+  const parts = Object.keys(labels).filter(k => counts[k]).map(k => labels[k] + ' ' + psPct(counts[k], total));
+  return parts.length ? parts.join(' · ') : '';
+}
+function psRange() {
+  const today = toISO(new Date());
+  if (psDays === 'custom') {
+    const f = document.getElementById('ps-from').value, t = document.getElementById('ps-to').value;
+    if (f && t && f <= t) return { from: f, to: t };
+    return { from: psAddDays(today, -20), to: today };
+  }
+  return { from: psAddDays(today, 1 - psDays), to: today };
+}
+function psComputeStats(catId, from, to) {
+  const inR = d => d && d >= from && d <= to;
+  const ex = excretionLogs.filter(x => x.catId === catId && inR(x.date));
+  const cl = careLogs.filter(l => l.catId === catId && inR(l.date));
+  const sy = symptomLogs.filter(x => x.catId === catId && inR(x.date));
+  const room = excretionLogs.filter(x => x.catId === EX_ROOM && inR(x.date));
+  const logged = new Set();
+  ex.forEach(x => logged.add(x.date));
+  cl.forEach(l => { if (l.fluid && l.fluid.given || (l.medIds || []).length) logged.add(l.date); });
+  sy.forEach(x => logged.add(x.date));
+  const nDays = logged.size, span = psDaysBetween(from, to);
+  const perDay = n => nDays ? n / nDays : null;
+  const R = { nDays, span };
+  // น้ำ
+  const water = ex.filter(x => x.kind === 'water'), sw = ex.filter(x => x.kind === 'selfwater');
+  const waterMl = water.reduce((t, x) => t + (Number(x.amount) || 0), 0);
+  const swWith = sw.filter(x => x.amount != null && x.amount !== '' && Number(x.amount) > 0);
+  const swMl = swWith.reduce((t, x) => t + Number(x.amount), 0);
+  R.water = { feedMl: waterMl, selfMl: swMl, totalMlPerDay: perDay(waterMl + swMl), feedMlPerDay: perDay(waterMl), selfMlPerDay: perDay(swMl),
+    feedTimes: water.length, feedTimesPerDay: perDay(water.length), mode: psMode(water.map(x => Number(x.amount)).filter(n => n > 0)),
+    selfTimes: sw.length, selfTimesPerDay: perDay(sw.length), selfWithAmt: swWith.length };
+  const byDay = {}; water.concat(swWith).forEach(x => { byDay[x.date] = (byDay[x.date] || 0) + (Number(x.amount) || 0); });
+  const dayVals = Object.keys(byDay).map(k => byDay[k]).filter(v => v > 0);
+  R.water.max = dayVals.length ? Math.max.apply(null, dayVals) : null; R.water.min = dayVals.length ? Math.min.apply(null, dayVals) : null;
+  R.weeks = [];
+  for (let s = from, w = 1; s <= to; s = psAddDays(s, 7), w++) {
+    const e = psAddDays(s, 6) > to ? to : psAddDays(s, 6);
+    const dts = new Set(); ex.forEach(x => { if (x.date >= s && x.date <= e) dts.add(x.date); });
+    cl.forEach(l => { if (l.date >= s && l.date <= e && l.fluid && l.fluid.given) dts.add(l.date); });
+    const ml = water.concat(swWith).filter(x => x.date >= s && x.date <= e).reduce((t, x) => t + (Number(x.amount) || 0), 0);
+    R.weeks.push({ w, s, e, days: dts.size, perDay: dts.size ? ml / dts.size : null });
+  }
+  // อาหาร
+  const fd = ex.filter(x => x.kind === 'feed'), sf = ex.filter(x => x.kind === 'selffeed');
+  const grams = fd.filter(x => Number(x.amount) > 0).map(x => Number(x.amount));
+  const lv = {}; sf.forEach(x => { if (x.level) lv[x.level] = (lv[x.level] || 0) + 1; });
+  const sfLv = sf.filter(x => x.level).length;
+  R.food = { feedTimesPerDay: perDay(fd.length), feedTimes: fd.length, gramsAvg: grams.length ? grams.reduce((a, b) => a + b, 0) / grams.length : null, selfTimes: sf.length, selfPerDay: perDay(sf.length), levels: lv, levelTotal: sfLv };
+  // ฉี่ อึ
+  const pee = ex.filter(x => x.kind === 'pee'), poop = ex.filter(x => x.kind === 'poop');
+  const cnt = (arr) => { const m = {}; arr.forEach(x => { m[x.date] = (m[x.date] || 0) + 1; }); const v = Object.keys(m).map(k => m[k]); return { max: v.length ? Math.max.apply(null, v) : null, min: nDays ? (Object.keys(m).length < nDays ? 0 : Math.min.apply(null, v)) : null }; };
+  const forms = arr => { const m = {}; arr.forEach(x => { if (x.form) m[x.form] = (m[x.form] || 0) + 1; }); return m; };
+  R.pee = Object.assign({ n: pee.length, perDay: perDay(pee.length), forms: forms(pee), formTotal: pee.filter(x => x.form).length }, cnt(pee));
+  R.poop = Object.assign({ n: poop.length, perDay: perDay(poop.length), forms: forms(poop), formTotal: poop.filter(x => x.form).length }, cnt(poop));
+  // น้ำเกลือ / ยา
+  const fluidDays = cl.filter(l => l.fluid && l.fluid.given);
+  const fMl = fluidDays.map(l => fluidTotal(fluidDosesOf(l.fluid))).filter(n => n > 0);
+  R.fluid = { days: new Set(fluidDays.map(l => l.date)).size, avgMl: fMl.length ? fMl.reduce((a, b) => a + b, 0) / fMl.length : null };
+  const medDays = {};
+  cl.forEach(l => (l.medIds || []).forEach(id => { (medDays[id] = medDays[id] || new Set()).add(l.date); }));
+  R.meds = Object.keys(medDays).map(id => { const m = medications.find(x => x.id === id); return { name: m ? m.name : 'ยาที่ลบแล้ว', days: medDays[id].size, idx: m ? medications.indexOf(m) : 9999 }; }).sort((a, b) => a.idx - b.idx);
+  // อาการ
+  const types = {}; sy.forEach(x => { const t = x.type || '(ไม่ระบุ)'; (types[t] = types[t] || { n: 0, sev: {} }).n++; if (x.severity) types[t].sev[x.severity] = (types[t].sev[x.severity] || 0) + 1; });
+  R.sym = { n: sy.length, types, last: sy.length ? sy.map(x => x.date).sort().slice(-1)[0] : null };
+  return R;
+}
+function psRender() {
+  const body = document.getElementById('ps-body'); if (!body) return;
+  const rg = document.getElementById('ps-range');
+  const opts = [[7, '7 วัน'], [14, '14 วัน'], [21, '21 วัน'], [30, '30 วัน'], ['custom', 'เลือกวันเอง']];
+  rg.innerHTML = opts.map(([k, l]) => `<button type="button" class="btn ps-r ${psDays === k ? 'btn-primary' : ''}" data-r="${k}" style="padding:3px 10px;font-size:12px;">${l}</button>`).join('');
+  rg.querySelectorAll('.ps-r').forEach(b => b.addEventListener('click', () => {
+    psDays = b.dataset.r === 'custom' ? 'custom' : Number(b.dataset.r);
+    const cu = document.getElementById('ps-custom'); cu.style.display = psDays === 'custom' ? 'flex' : 'none';
+    if (psDays === 'custom' && !document.getElementById('ps-from').value) { const r = psRange(); document.getElementById('ps-from').value = r.from; document.getElementById('ps-to').value = r.to; }
+    psRender();
+  }));
+  if (!selectedCareCat) { body.innerHTML = '<p class="empty">เพิ่มแมวก่อน</p>'; return; }
+  const { from, to } = psRange();
+  const R = psComputeStats(selectedCareCat, from, to);
+  document.getElementById('ps-sub').textContent = fmtDateStr(from) + ' – ' + fmtDateStr(to) + ' · มีบันทึก ' + R.nDays + ' จาก ' + R.span + ' วัน';
+  if (!R.nDays) { body.innerHTML = '<p class="empty">ไม่มีบันทึกในช่วงนี้</p>'; return; }
+  const row = (a, b) => `<div class="row-between" style="font-size:13.5px;padding:2px 0;gap:8px;"><span>${a}</span><span style="text-align:right;"><strong>${b}</strong></span></div>`;
+  const sub = t => t ? `<div class="muted" style="font-size:12.5px;padding:0 0 2px 10px;">${t}</div>` : '';
+  const head = t => `<h3 style="margin:12px 0 4px;font-size:14px;border-top:1px solid var(--border);padding-top:8px;">${t}</h3>`;
+  const W = R.water;
+  let h = `<h3 style="margin:4px 0 4px;font-size:14px;">💧 น้ำ</h3>`;
+  h += row('น้ำรวมเฉลี่ย', psNum(W.totalMlPerDay) + ' มล./วัน');
+  h += sub('ป้อน ' + psNum(W.feedMlPerDay) + (W.selfWithAmt ? ' + กินเองที่จดไว้ ' + psNum(W.selfMlPerDay) : '') + ' มล./วัน');
+  h += row('ป้อนน้ำ', psNum(W.feedTimes) + ' ครั้ง (' + psNum(W.feedTimesPerDay, 1) + ' ครั้ง/วัน)');
+  h += row('ป้อนบ่อยสุดต่อครั้ง', W.mode != null ? psNum(W.mode) + ' มล.' : '–');
+  h += row('วันที่มากสุด / น้อยสุด', W.max != null ? psNum(W.max) + ' / ' + psNum(W.min) + ' มล.' : '–');
+  h += row('🥛 กินน้ำเอง', psNum(W.selfTimes) + ' ครั้ง (' + psNum(W.selfTimesPerDay, 1) + ' ครั้ง/วัน)');
+  h += sub('จดปริมาณไว้ ' + W.selfWithAmt + ' ครั้ง (ครั้งที่ไม่ได้จดปริมาณ นับเป็นจำนวนครั้งเท่านั้น น้ำรวมจึงอาจต่ำกว่าจริงเล็กน้อย)');
+  if (R.weeks.length > 1) h += sub('รายสัปดาห์ (มล./วัน): ' + R.weeks.map(w => 'สัปดาห์ที่ ' + w.w + ': ' + psNum(w.perDay)).join(' · '));
+  const F = R.food;
+  h += head('🍽 อาหาร');
+  h += row('ป้อน', psNum(F.feedTimes) + ' ครั้ง (' + psNum(F.feedTimesPerDay, 1) + ' ครั้ง/วัน)' + (F.gramsAvg != null ? ' · เฉลี่ย ' + psNum(F.gramsAvg) + ' กรัม/ครั้ง' : ''));
+  h += row('กินเอง', psNum(F.selfTimes) + ' ครั้ง (' + psNum(F.selfPerDay, 1) + ' ครั้ง/วัน)');
+  h += sub(psShare(F.levels, EX_LEVELS, F.levelTotal));
+  h += head('💦 ฉี่ และ 💩 อึ');
+  h += row('💦 ฉี่', psNum(R.pee.n) + ' ครั้ง (' + psNum(R.pee.perDay, 1) + ' ครั้ง/วัน)');
+  h += sub((R.pee.max != null ? 'มากสุด ' + R.pee.max + ' · น้อยสุด ' + R.pee.min + ' ครั้ง/วัน' : '') + (psShare(R.pee.forms, EX_FORMS.pee.opts, R.pee.formTotal) ? '<br>' + psShare(R.pee.forms, EX_FORMS.pee.opts, R.pee.formTotal) : ''));
+  h += row('💩 อึ', psNum(R.poop.n) + ' ครั้ง (' + psNum(R.poop.perDay, 1) + ' ครั้ง/วัน)');
+  h += sub((R.poop.max != null ? 'มากสุด ' + R.poop.max + ' · น้อยสุด ' + R.poop.min + ' ครั้ง/วัน' : '') + (psShare(R.poop.forms, EX_FORMS.poop.opts, R.poop.formTotal) ? '<br>' + psShare(R.poop.forms, EX_FORMS.poop.opts, R.poop.formTotal) : ''));
+  h += head('💉 น้ำเกลือ และ 💊 ยา');
+  h += row('💉 น้ำเกลือ', 'ให้ ' + R.fluid.days + ' จาก ' + R.nDays + ' วันที่มีบันทึก' + (R.fluid.avgMl != null ? ' · เฉลี่ย ' + psNum(R.fluid.avgMl) + ' มล./วัน' : ''));
+  h += R.meds.length ? R.meds.map(m => row('💊 ' + psEsc(m.name), 'ให้ ' + m.days + ' จาก ' + R.nDays + ' วัน')).join('') : row('💊 ยา', '–');
+  h += head('⚠️ อาการ');
+  if (!R.sym.n) h += row('อาการ', 'ไม่มีบันทึก');
+  else {
+    h += row('รวม', R.sym.n + ' ครั้ง · ล่าสุด ' + fmtDateStr(R.sym.last));
+    h += Object.keys(R.sym.types).map(t => { const o = R.sym.types[t]; const sv = Object.keys(SYMPTOM_SEV).filter(k => o.sev[k]).map(k => SYMPTOM_SEV[k] + ' ' + o.sev[k]).join(' · '); return row(psEsc(t), o.n + ' ครั้ง') + sub(sv); }).join('');
+  }
+  body.innerHTML = h;
+}
+['ps-from', 'ps-to'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', psRender); });
+
 function renderExcretionSection() {
   const list = document.getElementById('ex-list');
   if (!list) return;
+  try { psRender(); } catch (e) { console.error(e); }
   if (!document.getElementById('ex-date').value) { document.getElementById('ex-date').value = toISO(new Date()); document.getElementById('ex-time').value = nowHHMM(); }
   const mine = exMine();
   const photoIdSet = new Set(); mine.forEach(x => (x.photos || []).forEach(p => photoIdSet.add(p.id)));
